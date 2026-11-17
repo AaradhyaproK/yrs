@@ -1,0 +1,80 @@
+---
+import { getTranslations, getLocalizedPath, type SupportedLocale } from '../i18n/utils';
+
+interface Props {
+  lang: SupportedLocale;
+}
+
+const { lang } = Astro.props;
+const t = getTranslations(lang);
+---
+
+<!html lang={lang}>
+<body class="bg-[#010102] text-[#f7f8f8]">
+  <astro:slot />
+</body>
+</html>
+
+<main class="max-w-5xl mx-auto px-4 sm:px-6 py-16">
+  <div class="space-y-12">
+    <article class="prose prose-invert max-w-none">
+      <h1 class="text-4xl sm:text-5xl font-bold tracking-tight mb-6">
+        {t.nav.updates || 'Updates & Version History'}
+      </h1>
+      
+      <p class="text-lg mb-8">
+        YearsDays update chronology. Document each push version.
+      </p>
+
+      <section class="border-b border-[#23252a] pb-8 mb-8">
+        <h2 class="text-2xl sm:text-3xl font-bold tracking-tight mb-6">
+          Latest Update
+        </h2>
+        
+        <div class="space-y-4">
+          <div class="p-4 sm:p-6 rounded-[6px] bg-[#1a1d21] border border-[#2a2d33]">
+            <h3 class="text-xl font-bold mb-2">Version 1.0 - Initial Release</h3>
+            <p class="text-base">
+              Core chronological calculation tools launched with multi-language support and privacy-first design. All calculations execute 100% locally in-browser.
+            </p>
+          </div>
+
+          <div class="p-4 sm:p-6 rounded-[6px] bg-[#1a1d21] border border-[#2a2d33]">
+            <h3 class="text-xl font-bold mb-2">Version 1.1</h3>
+            <p class="text-base">
+              Added new calculation tools and improved date handling accuracy.
+            </p>
+          </div>
+
+          <div class="p-4 sm:p-6 rounded-[6px] bg-[#1a1d21] border border-[#2a2d33]">
+            <h3 class="text-xl font-bold mb-2">Version 1.2</h3>
+            <p class="text-base">
+              Enhanced localization support and improved mobile responsiveness.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2 class="text-2xl sm:text-3xl font-bold tracking-tight mb-6">
+          Previous Updates
+        </h2>
+        
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <div class="p-4 sm:p-6 rounded-[6px] bg-[#1a1d21] border border-[#2a2d33]">
+            <h3 class="text-semibold mb-2">April 2024</h3>
+            <p class="text-base">Initial feature set launched</p>
+          </div>
+          <div class="p-4 sm:p-6 rounded-[6px] bg-[#1a1d21] border border-[#2a2d33]">
+            <h3 class="text-semibold mb-2">May 2024</h3>
+            <p class="text-base">Spanish locale added</p>
+          </div>
+          <div class="p-4 sm:p-6 rounded-[6px] bg-[#1a1d21] border border-[#2a2d33]">
+            <h3 class="text-semibold mb-2">June 2024</h3>
+            <p class="text-base">Portuguese locale added</p>
+          </div>
+        </div>
+      </section>
+    </article>
+  </div>
+</main>
