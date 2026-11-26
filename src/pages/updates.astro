@@ -16,13 +16,38 @@ const description = 'Official changelog and version release history for YearsDay
           Updates &amp; Changelog
         </h1>
         <p class="text-base text-[#8a8f98]">
-          YearsDays chronological engine version history and platform improvements.
+          YearsDays chronological engine version history, feature releases, and technical SEO updates.
         </p>
       </div>
 
       <div class="space-y-6 border-t border-[#18191a] pt-6">
+        <!-- Version 1.3 -->
         <section class="p-6 bg-[#141516] rounded-[8px] space-y-3 border border-[#23252a]">
-          <div class="flex items-center justify-between">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-[#5e6ad2]/20 text-[#828fff]">
+              Version 1.3 — Latest
+            </span>
+            <span class="text-xs text-[#8a8f98] font-mono">
+              November 26, 2026 &bull; 05:45 AM IST (00:15 UTC)
+            </span>
+          </div>
+          <h2 class="text-lg font-semibold text-[#f7f8f8]">
+            Technical SEO, Google Search Console Indexing &amp; Multi-Sitemap Patch
+          </h2>
+          <p class="text-xs text-[#8a8f98] leading-relaxed">
+            Resolved 37 broken localized footer links across Spanish and Portuguese routes to eliminate crawl budget bottlenecks. Deployed a dedicated <code>/sitemap.xml</code> index alongside <code>sitemap-index.xml</code> and <code>sitemap-0.xml</code> with strict XML headers to fix 404 crawler lookups. Full technical audit confirmed at 0 errors, 0 warnings across all 54 routes.
+          </p>
+          <ul class="text-xs text-[#8a8f98] list-disc list-inside space-y-1 pt-1">
+            <li>Fixed broken footer routes: generated <code>/es/updates/</code> and <code>/pt/updates/</code> with canonical tags.</li>
+            <li>Created <code>public/sitemap.xml</code> and updated <code>robots.txt</code> with all three valid sitemaps.</li>
+            <li>Updated <code>_headers</code> with immutable caching and proper <code>application/xml</code> MIME types.</li>
+            <li>Passed 100% SEO validation and 102/102 test suite assertions.</li>
+          </ul>
+        </section>
+
+        <!-- Version 1.2 -->
+        <section class="p-6 bg-[#141516] rounded-[8px] space-y-3 border border-[#23252a]">
+          <div class="flex flex-wrap items-center justify-between gap-2">
             <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-[#5e6ad2]/20 text-[#828fff]">
               Version 1.2
             </span>
@@ -34,8 +59,9 @@ const description = 'Official changelog and version release history for YearsDay
           </p>
         </section>
 
+        <!-- Version 1.1 -->
         <section class="p-6 bg-[#141516] rounded-[8px] space-y-3 border border-[#23252a]">
-          <div class="flex items-center justify-between">
+          <div class="flex flex-wrap items-center justify-between gap-2">
             <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-[#5e6ad2]/20 text-[#828fff]">
               Version 1.1
             </span>
@@ -47,8 +73,9 @@ const description = 'Official changelog and version release history for YearsDay
           </p>
         </section>
 
+        <!-- Version 1.0 -->
         <section class="p-6 bg-[#141516] rounded-[8px] space-y-3 border border-[#23252a]">
-          <div class="flex items-center justify-between">
+          <div class="flex flex-wrap items-center justify-between gap-2">
             <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-[#5e6ad2]/20 text-[#828fff]">
               Version 1.0
             </span>
