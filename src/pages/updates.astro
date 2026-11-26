@@ -1,80 +1,65 @@
 ---
-import { getTranslations, getLocalizedPath, type SupportedLocale } from '../i18n/utils';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
 
-interface Props {
-  lang: SupportedLocale;
-}
-
-const { lang } = Astro.props;
-const t = getTranslations(lang);
+const title = 'Updates & Version History - YearsDays';
+const description = 'Official changelog and version release history for YearsDays chronological calculation tools and features.';
 ---
 
-<!html lang={lang}>
-<body class="bg-[#010102] text-[#f7f8f8]">
-  <astro:slot />
-</body>
-</html>
+<BaseLayout title={title} description={description} lang="en" currentPath="/updates/">
+  <div class="space-y-6">
+    <Breadcrumbs lang="en" items={[{ label: 'Updates' }]} />
 
-<main class="max-w-5xl mx-auto px-4 sm:px-6 py-16">
-  <div class="space-y-12">
-    <article class="prose prose-invert max-w-none">
-      <h1 class="text-4xl sm:text-5xl font-bold tracking-tight mb-6">
-        {t.nav.updates || 'Updates & Version History'}
-      </h1>
-      
-      <p class="text-lg mb-8">
-        YearsDays update chronology. Document each push version.
-      </p>
+    <div class="bg-[#0f1011] border border-[#23252a] rounded-[12px] p-6 sm:p-10 shadow-sm space-y-8 text-sm text-[#d0d6e0] leading-relaxed">
+      <div>
+        <h1 class="text-3xl font-semibold text-[#f7f8f8] tracking-tight mb-3">
+          Updates &amp; Changelog
+        </h1>
+        <p class="text-base text-[#8a8f98]">
+          YearsDays chronological engine version history and platform improvements.
+        </p>
+      </div>
 
-      <section class="border-b border-[#23252a] pb-8 mb-8">
-        <h2 class="text-2xl sm:text-3xl font-bold tracking-tight mb-6">
-          Latest Update
-        </h2>
-        
-        <div class="space-y-4">
-          <div class="p-4 sm:p-6 rounded-[6px] bg-[#1a1d21] border border-[#2a2d33]">
-            <h3 class="text-xl font-bold mb-2">Version 1.0 - Initial Release</h3>
-            <p class="text-base">
-              Core chronological calculation tools launched with multi-language support and privacy-first design. All calculations execute 100% locally in-browser.
-            </p>
+      <div class="space-y-6 border-t border-[#18191a] pt-6">
+        <section class="p-6 bg-[#141516] rounded-[8px] space-y-3 border border-[#23252a]">
+          <div class="flex items-center justify-between">
+            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-[#5e6ad2]/20 text-[#828fff]">
+              Version 1.2
+            </span>
+            <span class="text-xs text-[#8a8f98]">November 2026</span>
           </div>
+          <h2 class="text-lg font-semibold text-[#f7f8f8]">Enhanced Tool Suite &amp; Multi-language Expansion</h2>
+          <p class="text-xs text-[#8a8f98] leading-relaxed">
+            Added Days Between Dates, Pet Age, Half-Birthday, and Birthday Countdown calculators. Deployed full Spanish and Portuguese language routing.
+          </p>
+        </section>
 
-          <div class="p-4 sm:p-6 rounded-[6px] bg-[#1a1d21] border border-[#2a2d33]">
-            <h3 class="text-xl font-bold mb-2">Version 1.1</h3>
-            <p class="text-base">
-              Added new calculation tools and improved date handling accuracy.
-            </p>
+        <section class="p-6 bg-[#141516] rounded-[8px] space-y-3 border border-[#23252a]">
+          <div class="flex items-center justify-between">
+            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-[#5e6ad2]/20 text-[#828fff]">
+              Version 1.1
+            </span>
+            <span class="text-xs text-[#8a8f98]">November 2026</span>
           </div>
+          <h2 class="text-lg font-semibold text-[#f7f8f8]">High-Precision UTC Chronology Engine</h2>
+          <p class="text-xs text-[#8a8f98] leading-relaxed">
+            Implemented leap century boundary validation (1900, 2000, 2100) and daylight saving invariant UTC midnight timestamps.
+          </p>
+        </section>
 
-          <div class="p-4 sm:p-6 rounded-[6px] bg-[#1a1d21] border border-[#2a2d33]">
-            <h3 class="text-xl font-bold mb-2">Version 1.2</h3>
-            <p class="text-base">
-              Enhanced localization support and improved mobile responsiveness.
-            </p>
+        <section class="p-6 bg-[#141516] rounded-[8px] space-y-3 border border-[#23252a]">
+          <div class="flex items-center justify-between">
+            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-[#5e6ad2]/20 text-[#828fff]">
+              Version 1.0
+            </span>
+            <span class="text-xs text-[#8a8f98]">November 2026</span>
           </div>
-        </div>
-      </section>
-
-      <section>
-        <h2 class="text-2xl sm:text-3xl font-bold tracking-tight mb-6">
-          Previous Updates
-        </h2>
-        
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-          <div class="p-4 sm:p-6 rounded-[6px] bg-[#1a1d21] border border-[#2a2d33]">
-            <h3 class="text-semibold mb-2">April 2024</h3>
-            <p class="text-base">Initial feature set launched</p>
-          </div>
-          <div class="p-4 sm:p-6 rounded-[6px] bg-[#1a1d21] border border-[#2a2d33]">
-            <h3 class="text-semibold mb-2">May 2024</h3>
-            <p class="text-base">Spanish locale added</p>
-          </div>
-          <div class="p-4 sm:p-6 rounded-[6px] bg-[#1a1d21] border border-[#2a2d33]">
-            <h3 class="text-semibold mb-2">June 2024</h3>
-            <p class="text-base">Portuguese locale added</p>
-          </div>
-        </div>
-      </section>
-    </article>
+          <h2 class="text-lg font-semibold text-[#f7f8f8]">Initial Platform Launch</h2>
+          <p class="text-xs text-[#8a8f98] leading-relaxed">
+            Core chronological calculation tools launched with 100% in-browser client-side privacy architecture and zero server data retention.
+          </p>
+        </section>
+      </div>
+    </div>
   </div>
-</main>
+</BaseLayout>

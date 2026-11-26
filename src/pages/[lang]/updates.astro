@@ -1,0 +1,102 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import { getTranslations, type SupportedLocale } from '../../i18n/utils';
+
+export async function getStaticPaths() {
+  const launchLangs = (process.env.LAUNCH_LANGS || 'en,es,pt')
+    .split(',')
+    .map((l) => l.trim().toLowerCase());
+
+  return launchLangs
+    .filter((l) => l !== 'en')
+    .map((lang) => ({ params: { lang } }));
+}
+
+const { lang } = Astro.params as { lang: SupportedLocale };
+const t = getTranslations(lang);
+
+const titles: Record<string, string> = {
+  es: 'Actualizaciones y Registro de Cambios - YearsDays',
+  pt: 'Atualizações e Registro de Alterações - YearsDays',
+  de: 'Updates & Versionsverlauf - YearsDays',
+  fr: 'Mises à jour et historique - YearsDays',
+  it: 'Aggiornamenti e cronologia - YearsDays',
+  tr: 'Güncellemeler ve Değişiklik Günlüğü - YearsDays',
+};
+
+const title = titles[lang] || `${t.nav.updates} - YearsDays`;
+const description = lang === 'es'
+  ? 'Historial oficial de versiones y mejoras en la plataforma de cálculo cronológico YearsDays.'
+  : 'Histórico oficial de versões e melhorias da plataforma de cálculo cronológico YearsDays.';
+---
+
+<BaseLayout title={title} description={description} lang={lang} currentPath={`/${lang}/updates/`}>
+  <div class="space-y-6">
+    <Breadcrumbs lang={lang} items={[{ label: t.nav.updates }]} />
+
+    <div class="bg-[#0f1011] border border-[#23252a] rounded-[12px] p-6 sm:p-10 shadow-sm space-y-8 text-sm text-[#d0d6e0] leading-relaxed">
+      <div>
+        <h1 class="text-3xl font-semibold text-[#f7f8f8] tracking-tight mb-3">
+          {t.nav.updates}
+        </h1>
+        <p class="text-base text-[#8a8f98]">
+          {lang === 'es' ? 'Cronología de versiones y mejoras del motor cronológico de YearsDays.' : 'Cronologia de versões e melhorias do motor cronológico de YearsDays.'}
+        </p>
+      </div>
+
+      <div class="space-y-6 border-t border-[#18191a] pt-6">
+        <section class="p-6 bg-[#141516] rounded-[8px] space-y-3 border border-[#23252a]">
+          <div class="flex items-center justify-between">
+            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-[#5e6ad2]/20 text-[#828fff]">
+              Version 1.2
+            </span>
+            <span class="text-xs text-[#8a8f98]">Nov 2026</span>
+          </div>
+          <h2 class="text-lg font-semibold text-[#f7f8f8]">
+            {lang === 'es' ? 'Expansión de Herramientas y Soporte Multilingüe' : 'Expansão de Ferramentas e Suporte Multilíngue'}
+          </h2>
+          <p class="text-xs text-[#8a8f98] leading-relaxed">
+            {lang === 'es'
+              ? 'Nuevas calculadoras agregadas (Días entre fechas, Edad de mascotas, Medio cumpleaños) y rutas completas en español.'
+              : 'Novas calculadoras adicionadas (Dias entre datas, Idade do pet, Meio aniversário) e roteamento completo em português.'}
+          </p>
+        </section>
+
+        <section class="p-6 bg-[#141516] rounded-[8px] space-y-3 border border-[#23252a]">
+          <div class="flex items-center justify-between">
+            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-[#5e6ad2]/20 text-[#828fff]">
+              Version 1.1
+            </span>
+            <span class="text-xs text-[#8a8f98]">Nov 2026</span>
+          </div>
+          <h2 class="text-lg font-semibold text-[#f7f8f8]">
+            {lang === 'es' ? 'Motor de Alta Precisión UTC' : 'Motor de Alta Precisão UTC'}
+          </h2>
+          <p class="text-xs text-[#8a8f98] leading-relaxed">
+            {lang === 'es'
+              ? 'Manejo exacto de años bisiestos centenarios (1900, 2000, 2100) y marcas de tiempo UTC medianoche.'
+              : 'Tratamento exato de anos bissextos centenários (1900, 2000, 2100) e carimbos de data/hora UTC meia-noite.'}
+          </p>
+        </section>
+
+        <section class="p-6 bg-[#141516] rounded-[8px] space-y-3 border border-[#23252a]">
+          <div class="flex items-center justify-between">
+            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-[#5e6ad2]/20 text-[#828fff]">
+              Version 1.0
+            </span>
+            <span class="text-xs text-[#8a8f98]">Nov 2026</span>
+          </div>
+          <h2 class="text-lg font-semibold text-[#f7f8f8]">
+            {lang === 'es' ? 'Lanzamiento Inicial de la Plataforma' : 'Lançamento Inicial da Plataforma'}
+          </h2>
+          <p class="text-xs text-[#8a8f98] leading-relaxed">
+            {lang === 'es'
+              ? 'Lanzamiento de calculadoras cronológicas con arquitectura de privacidad 100% en el navegador.'
+              : 'Lançamento de calculadoras cronológicas com arquitetura de privacidade 100% no navegador.'}
+          </p>
+        </section>
+      </div>
+    </div>
+  </div>
+</BaseLayout>

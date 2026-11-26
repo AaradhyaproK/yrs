@@ -25,7 +25,20 @@
 
 /robots.txt
   Cache-Control: public, max-age=86400
+  Content-Type: text/plain
 
 /ads.txt
   Cache-Control: public, max-age=86400
+  Content-Type: text/plain
 
+/sitemap-index.xml
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+  Content-Type: application/xml
+
+/sitemap.xml
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+  Content-Type: application/xml
+
+/sitemap-0.xml
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+  Content-Type: application/xml
