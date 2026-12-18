@@ -2,11 +2,11 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 
-const title = 'About Us - YearsDays';
-const description = 'Learn about the mission, mathematical standards, and zero-retention privacy architecture behind YearsDays.';
+const title = 'About YearsDays';
+const description = 'Learn about YearsDays, a private browser-based age and date calculator site built with exact calendar mathematics and zero birthdate storage.';
 ---
 
-<BaseLayout title={title} description={description} lang="en" currentPath="/about/">
+<BaseLayout title={title} description={description} lang="en" currentPath="/about/" pageType="webpage" breadcrumbs={[{ label: 'About Us' }]}>
   <div class="space-y-6">
     <Breadcrumbs lang="en" items={[{ label: 'About Us' }]} />
 

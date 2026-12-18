@@ -11,6 +11,30 @@ const launchLangs = (process.env.LAUNCH_LANGS || 'en,es,pt')
 
 const siteUrl = process.env.SITE_URL || 'https://yearsdays.com';
 
+const excludedPaths = new Set([
+  '/404/',
+  '/es/404/',
+  '/pt/404/',
+  '/tools/days-alive/',
+  '/es/tools/days-alive/',
+  '/pt/tools/days-alive/',
+  '/privacy/',
+  '/es/privacy/',
+  '/pt/privacy/',
+  '/terms/',
+  '/es/terms/',
+  '/pt/terms/',
+  '/cookies/',
+  '/es/cookies/',
+  '/pt/cookies/',
+  '/contact/',
+  '/es/contact/',
+  '/pt/contact/',
+  '/updates/',
+  '/es/updates/',
+  '/pt/updates/',
+]);
+
 export default defineConfig({
   site: siteUrl,
   output: 'static',
@@ -22,12 +46,16 @@ export default defineConfig({
     preact(),
     mdx(),
     sitemap({
+      filter: (page) => {
+        const pathname = new URL(page).pathname;
+        return !excludedPaths.has(pathname) && !pathname.includes('/404');
+      },
       i18n: {
         defaultLocale: 'en',
         locales: {
           en: 'en',
           es: 'es',
-          pt: 'pt-BR',
+          pt: 'pt',
         },
       },
     }),
@@ -41,4 +69,3 @@ export default defineConfig({
     },
   },
 });
-

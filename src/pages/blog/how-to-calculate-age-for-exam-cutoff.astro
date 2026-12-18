@@ -1,0 +1,101 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+
+const title = 'How to Calculate Age on a Cutoff Date for Exams & Forms';
+const description = 'Step-by-step guide to calculating exact age on a specific cutoff date for civil service exams (UPSC, SSC), school admissions, and official forms.';
+
+const faqItems = [
+  {
+    q: 'Why do exams use a fixed cutoff date instead of the application date?',
+    a: 'Public recruitment boards and universities use a single statutory cutoff date (such as January 1 or August 1) so every candidate is evaluated against the exact same age threshold regardless of when they submit their form.',
+  },
+  {
+    q: 'Should I use 30 days per month when checking exam age eligibility?',
+    a: 'No. Always borrow the exact day count of the month preceding the cutoff date (28, 29, 30, or 31 days). A 30-day average can miscalculate borderline eligibility by 1 to 2 days.',
+  },
+];
+
+const faqJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqItems.map((item) => ({
+    '@type': 'Question',
+    name: item.q,
+    acceptedAnswer: { '@type': 'Answer', text: item.a },
+  })),
+};
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  lang="en"
+  currentPath="/blog/how-to-calculate-age-for-exam-cutoff/"
+  pageType="article"
+  enOnly={true}
+  breadcrumbs={[{ label: 'Guides', href: '/blog/' }, { label: 'Exam Cutoff Age Calculation' }]}
+  jsonLd={[faqJsonLd]}
+>
+  <div class="space-y-6">
+    <Breadcrumbs lang="en" items={[{ label: 'Guides', href: '/blog/' }, { label: 'Exam Cutoff Age Calculation' }]} />
+
+    <article class="bg-[#0f1011] border border-[#23252a] rounded-[12px] p-6 sm:p-10 space-y-6 text-sm text-[#d0d6e0] leading-relaxed">
+      <h1 class="text-3xl font-semibold text-[#f7f8f8] tracking-tight">
+        How to Calculate Age on a Cutoff Date for Exams &amp; Forms
+      </h1>
+      <p class="text-base text-[#8a8f98]">
+        Official applications, competitive exams (such as UPSC, SSC, and state civil services), passport renewals, and school admissions require your exact chronological age on a fixed <strong>as-on cutoff date</strong> (often January 1, July 1, or August 1) rather than today's date.
+      </p>
+
+      <div class="p-5 bg-[#141516] border border-[#23252a] rounded-[8px] space-y-2">
+        <p class="font-medium text-[#f7f8f8]">Verify Your Cutoff Age Instantly</p>
+        <p class="text-xs text-[#8a8f98]">
+          Enter your date of birth and the official cutoff date in our <a href="/age-on-a-date/" class="text-[#5e6ad2] hover:underline">Age on a Specific Date Calculator</a> for an exact years, months, and days result with zero data stored.
+        </p>
+      </div>
+
+      <h2 class="text-xl font-semibold text-[#f7f8f8] pt-2">Step-by-Step Calendar Borrow Method</h2>
+      <p class="text-[#8a8f98]">
+        To calculate manually without rounding errors, write the <code>Cutoff Date</code> above your <code>Birth Date</code> in <code>YYYY - MM - DD</code> format and subtract from right to left (Days → Months → Years):
+      </p>
+      <ol class="list-decimal list-inside space-y-2 text-[#8a8f98]">
+        <li><strong>Days:</strong> If the cutoff day is smaller than your birth day, borrow 1 month from the cutoff month and add the <em>exact number of days in the month immediately preceding the cutoff month</em> (28, 29, 30, or 31).</li>
+        <li><strong>Months:</strong> After any day borrow, if the cutoff month is smaller than your birth month, borrow 1 year (12 months) from the cutoff year.</li>
+        <li><strong>Years:</strong> Subtract your birth year from the remaining cutoff year.</li>
+      </ol>
+
+      <h2 class="text-xl font-semibold text-[#f7f8f8] pt-2">Worked Example: August 1 Cutoff</h2>
+      <div class="p-4 bg-[#141516] border border-[#23252a] rounded-[8px] space-y-1.5 text-xs text-[#8a8f98]">
+        <p>• <strong>Birth Date:</strong> 1998-08-15</p>
+        <p>• <strong>Exam Cutoff Date:</strong> 2026-08-01</p>
+        <p>• <strong>Borrow Days:</strong> August 1 &lt; August 15, so borrow July (31 days): <code>1 + 31 − 15 = 17 days</code>.</p>
+        <p>• <strong>Borrow Months:</strong> July (7) &lt; August (8), so borrow 12 months from 2026: <code>7 + 12 − 8 = 11 months</code>.</p>
+        <p>• <strong>Years:</strong> <code>2025 − 1998 = 27 years</code>.</p>
+        <p class="text-[#f7f8f8] font-mono pt-1">Exact Age as on August 1, 2026: 27 years, 11 months, and 17 days</p>
+      </div>
+
+      <h2 class="text-xl font-semibold text-[#f7f8f8] pt-2">Common Cutoff Pitfalls to Avoid</h2>
+      <ul class="list-disc list-inside space-y-1.5 text-[#8a8f98]">
+        <li><strong>Inclusive vs. Exclusive wording:</strong> Check whether the notice states "not born earlier than" or "must have attained age X on or before" the cutoff date.</li>
+        <li><strong>Dividing by 365.25:</strong> Decimal age estimates frequently fail when a candidate is within 1–2 days of the upper or lower limit.</li>
+      </ul>
+
+      <p class="text-[#8a8f98]">
+        You can also check your current chronological age on the <a href="/" class="text-[#5e6ad2] hover:underline">Age Calculator</a>, see total days lived on the <a href="/days-alive/" class="text-[#5e6ad2] hover:underline">Days Alive Calculator</a>, or audit notice windows with the <a href="/tools/days-between-dates/" class="text-[#5e6ad2] hover:underline">Days Between Dates Calculator</a>.
+      </p>
+
+      <div class="space-y-3 pt-4 border-t border-[#18191a]">
+        <h2 class="text-xl font-semibold text-[#f7f8f8]">Frequently Asked Questions</h2>
+        <div class="space-y-3">
+          {faqItems.map((item) => (
+            <div class="p-4 bg-[#141516] border border-[#23252a] rounded-[8px] space-y-1.5">
+              <h3 class="font-medium text-[#f7f8f8] text-sm">{item.q}</h3>
+              <p class="text-xs text-[#8a8f98] leading-relaxed">{item.a}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </article>
+  </div>
+</BaseLayout>

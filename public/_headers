@@ -1,4 +1,4 @@
-# Global security headers for all pages
+# Global security headers for all pages (no long edge cache for HTML)
 /*
   X-Content-Type-Options: nosniff
   X-Frame-Options: SAMEORIGIN
@@ -6,7 +6,7 @@
   Strict-Transport-Security: max-age=31536000; includeSubDomains; preload
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
   Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://pagead2.googlesyndication.com https://fundingchoicesmessages.google.com https://www.google-analytics.com https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; connect-src 'self' https://pagead2.googlesyndication.com https://fundingchoicesmessages.google.com; frame-src https://googleads.g.doubleclick.net https://pagead2.googlesyndication.com https://fundingchoicesmessages.google.com; font-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self';
-  Cache-Control: public, max-age=3600, must-revalidate
+  Cache-Control: public, max-age=0, must-revalidate
 
 # Immutable long-term cache for hashed static build assets
 /_astro/*
@@ -24,7 +24,7 @@
   Cache-Control: public, max-age=604800, stale-while-revalidate=86400
 
 /robots.txt
-  Cache-Control: public, max-age=86400
+  Cache-Control: public, max-age=0, must-revalidate
   Content-Type: text/plain
 
 /ads.txt
@@ -32,13 +32,13 @@
   Content-Type: text/plain
 
 /sitemap-index.xml
-  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+  Cache-Control: public, max-age=0, must-revalidate
   Content-Type: application/xml
 
 /sitemap.xml
-  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+  Cache-Control: public, max-age=0, must-revalidate
   Content-Type: application/xml
 
 /sitemap-0.xml
-  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+  Cache-Control: public, max-age=0, must-revalidate
   Content-Type: application/xml

@@ -3,11 +3,11 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import ToolsHub from '../../components/ToolsHub.astro';
 
-const title = 'Chronological Date & Age Calculators';
-const description = 'Explore specialized date and chronological calculators: days alive, days between dates, date offset, birthday countdown, and pet human years.';
+const title = 'Date and Age Calculators';
+const description = 'Free date and age tools for exact age, days alive, days between dates, birthday countdowns, half birthdays and date calculations.';
 ---
 
-<BaseLayout title={title} description={description} lang="en" currentPath="/tools/">
+<BaseLayout title={title} description={description} lang="en" currentPath="/tools/" pageType="webpage" breadcrumbs={[{ label: 'All Tools' }]}>
   <div class="space-y-10">
     <Breadcrumbs lang="en" items={[{ label: 'All Tools' }]} />
 

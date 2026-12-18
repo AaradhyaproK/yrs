@@ -1,0 +1,91 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+
+const title = 'Born on February 29? Legal & Calendar Rules for Leap Day';
+const description = 'How leap year birthdays work in non-leap years. Learn whether February 28 or March 1 is used legally and how age calculators handle Feb 29.';
+
+const faqItems = [
+  {
+    q: 'If you are born on February 29, when do you legally turn 18 or 21?',
+    a: 'In most US states and the UK, statutory law sets March 1 as the legal milestone date in non-leap years because February 28 is one day short of a full calendar year.',
+  },
+  {
+    q: 'How often does February 29 occur?',
+    a: 'February 29 occurs every 4 years, except in century years not divisible by 400 (such as 1900 and 2100, which are common years; 2000 was a leap year).',
+  },
+];
+
+const faqJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqItems.map((item) => ({
+    '@type': 'Question',
+    name: item.q,
+    acceptedAnswer: { '@type': 'Answer', text: item.a },
+  })),
+};
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  lang="en"
+  currentPath="/blog/leap-year-birthday-february-29-rules/"
+  pageType="article"
+  enOnly={true}
+  breadcrumbs={[{ label: 'Guides', href: '/blog/' }, { label: 'Leap Year Birthday Rules' }]}
+  jsonLd={[faqJsonLd]}
+>
+  <div class="space-y-6">
+    <Breadcrumbs lang="en" items={[{ label: 'Guides', href: '/blog/' }, { label: 'Leap Year Birthday Rules' }]} />
+
+    <article class="bg-[#0f1011] border border-[#23252a] rounded-[12px] p-6 sm:p-10 space-y-6 text-sm text-[#d0d6e0] leading-relaxed">
+      <h1 class="text-3xl font-semibold text-[#f7f8f8] tracking-tight">
+        Born on February 29? Legal &amp; Calendar Rules for Leap Day Birthdays
+      </h1>
+      <p class="text-base text-[#8a8f98]">
+        People born on February 29 ("leaplings") still age one chronological year every 365 or 366 days — they don't stay 5 years old at age 20. However, in the three out of four years when February has only 28 days, jurisdictions and software systems use either <strong>February 28</strong> or <strong>March 1</strong> as the official anniversary date.
+      </p>
+
+      <h2 class="text-xl font-semibold text-[#f7f8f8] pt-2">February 28 vs. March 1: Which Date Applies?</h2>
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse text-xs">
+          <thead>
+            <tr class="border-b border-[#23252a] text-[#f7f8f8]">
+              <th class="py-2.5 pr-4">Context</th>
+              <th class="py-2.5 pr-4">Common-Year Date</th>
+              <th class="py-2.5">Reasoning</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-[#18191a] text-[#8a8f98]">
+            <tr><td class="py-2 pr-4 font-medium text-[#f7f8f8]">UK &amp; Most US States (Legal Age)</td><td class="py-2 pr-4 font-mono">March 1</td><td class="py-2">A full year has not elapsed on Feb 28; March 1 is the day after Feb 28.</td></tr>
+            <tr><td class="py-2 pr-4 font-medium text-[#f7f8f8]">Social Calendars &amp; Month-End Clamping</td><td class="py-2 pr-4 font-mono">February 28</td><td class="py-2">Keeps the celebration inside the birth month of February.</td></tr>
+            <tr><td class="py-2 pr-4 font-medium text-[#f7f8f8]">ISO / Software Date Libraries</td><td class="py-2 pr-4 font-mono">February 28</td><td class="py-2">Standard month clamping caps Feb 29 to the last valid day of February.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 class="text-xl font-semibold text-[#f7f8f8] pt-2">Century Leap Year Exceptions (1900, 2000, 2100)</h2>
+      <p class="text-[#8a8f98]">
+        Under the Gregorian calendar, a year is a leap year if it is divisible by 4, <strong>except</strong> century years unless they are divisible by 400. That is why 2000 had a February 29, while 1900 did not and <strong>2100 will not</strong> (meaning leaplings alive in 2100 will wait 8 years between true February 29 birthdays).
+      </p>
+
+      <p class="text-[#8a8f98]">
+        Check your exact age or next celebration with our <a href="/" class="text-[#5e6ad2] hover:underline">Age Calculator</a>, <a href="/tools/birthday-countdown/" class="text-[#5e6ad2] hover:underline">Birthday Countdown</a>, and <a href="/days-alive/" class="text-[#5e6ad2] hover:underline">Days Alive Calculator</a>.
+      </p>
+
+      <div class="space-y-3 pt-4 border-t border-[#18191a]">
+        <h2 class="text-xl font-semibold text-[#f7f8f8]">Frequently Asked Questions</h2>
+        <div class="space-y-3">
+          {faqItems.map((item) => (
+            <div class="p-4 bg-[#141516] border border-[#23252a] rounded-[8px] space-y-1.5">
+              <h3 class="font-medium text-[#f7f8f8] text-sm">{item.q}</h3>
+              <p class="text-xs text-[#8a8f98] leading-relaxed">{item.a}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </article>
+  </div>
+</BaseLayout>

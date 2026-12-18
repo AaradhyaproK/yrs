@@ -1,15 +1,4 @@
 User-agent: *
 Allow: /
 
-# Google Web Search Crawler
-User-agent: Googlebot
-Allow: /
-
-# Google AdSense Crawler
-User-agent: Mediapartners-Google
-Allow: /
-
-# Canonical host sitemaps
-Sitemap: https://yearsdays.com/sitemap-index.xml
 Sitemap: https://yearsdays.com/sitemap.xml
-Sitemap: https://yearsdays.com/sitemap-0.xml

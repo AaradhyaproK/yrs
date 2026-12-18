@@ -26,9 +26,14 @@ const titles: Record<string, string> = {
 };
 
 const title = titles[lang] || `${t.nav.methodology} - YearsDays`;
+const descriptions: Record<string, string> = {
+  es: 'Nuestra metodología cronológica rigurosa, algoritmos de préstamo de calendario, reglas de años bisiestos y estándares UTC.',
+  pt: 'Nossa metodologia cronológica rigorosa, algoritmos de empréstimo de calendário, regras de anos bissextos e padrões UTC.',
+};
+const description = descriptions[lang] || descriptions.es;
 ---
 
-<BaseLayout title={title} description={t.cookie.text} lang={lang} currentPath={`/${lang}/methodology/`}>
+<BaseLayout title={title} description={description} lang={lang} currentPath={`/${lang}/methodology/`} pageType="webpage" breadcrumbs={[{ label: t.nav.methodology }]}>
   <div class="space-y-6">
     <Breadcrumbs lang={lang} items={[{ label: t.nav.methodology }]} />
 

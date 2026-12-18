@@ -26,9 +26,14 @@ const titles: Record<string, string> = {
 };
 
 const title = titles[lang] || `${t.nav.about} - YearsDays`;
+const descriptions: Record<string, string> = {
+  es: 'Conoce YearsDays, una plataforma privada de cálculo de edad y fechas basada en matemáticas exactas de calendario sin almacenar datos.',
+  pt: 'Conheça o YearsDays, uma plataforma privada de cálculo de idade e datas baseada em matemática exata de calendário sem armazenar dados.',
+};
+const description = descriptions[lang] || descriptions.es;
 ---
 
-<BaseLayout title={title} description={t.cookie.text} lang={lang} currentPath={`/${lang}/about/`}>
+<BaseLayout title={title} description={description} lang={lang} currentPath={`/${lang}/about/`} pageType="webpage" breadcrumbs={[{ label: t.nav.about }]}>
   <div class="space-y-6">
     <Breadcrumbs lang={lang} items={[{ label: t.nav.about }]} />
 

@@ -31,7 +31,7 @@ const description = lang === 'es'
   : 'Histórico oficial de versões e melhorias da plataforma de cálculo cronológico YearsDays.';
 ---
 
-<BaseLayout title={title} description={description} lang={lang} currentPath={`/${lang}/updates/`}>
+<BaseLayout title={title} description={description} lang={lang} currentPath={`/${lang}/updates/`} pageType="webpage" noindex={true} breadcrumbs={[{ label: t.nav.updates }]}>
   <div class="space-y-6">
     <Breadcrumbs lang={lang} items={[{ label: t.nav.updates }]} />
 
@@ -46,11 +46,33 @@ const description = lang === 'es'
       </div>
 
       <div class="space-y-6 border-t border-[#18191a] pt-6">
+        <!-- Version 1.4 -->
+        <section class="p-6 bg-[#141516] rounded-[8px] space-y-3 border border-[#23252a]">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-[#5e6ad2]/20 text-[#828fff]">
+              Version 1.4 — {lang === 'es' ? 'Más reciente' : 'Mais recente'}
+            </span>
+            <span class="text-xs text-[#8a8f98] font-mono">
+              {lang === 'es' ? '10 de Diciembre, 2026' : '10 de Dezembro, 2026'} &bull; 10:34 PM IST (17:04 UTC)
+            </span>
+          </div>
+          <h2 class="text-lg font-semibold text-[#f7f8f8]">
+            {lang === 'es'
+              ? 'Consolidación Canónica, Redirecciones 301 y Traducción Completa de Herramientas'
+              : 'Consolidação Canônica, Redirecionamentos 301 e Tradução Completa de Ferramentas'}
+          </h2>
+          <p class="text-xs text-[#8a8f98] leading-relaxed">
+            {lang === 'es'
+              ? 'Implementación de redirecciones 301 en un solo salto hacia https://yearsdays.com, consolidación de URLs duplicadas en el sitemap (48 URLs canónicas), optimización de datos estructurados JSON-LD y traducción completa de las calculadoras de cumpleaños y edad de mascotas.'
+              : 'Implementação de redirecionamentos 301 em salto único para https://yearsdays.com, consolidação de URLs duplicadas no sitemap (48 URLs canônicas), otimização de dados estruturados JSON-LD e tradução completa das calculadoras de aniversário e idade de pets.'}
+          </p>
+        </section>
+
         <!-- Version 1.3 -->
         <section class="p-6 bg-[#141516] rounded-[8px] space-y-3 border border-[#23252a]">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-[#5e6ad2]/20 text-[#828fff]">
-              Version 1.3 — {lang === 'es' ? 'Más reciente' : 'Mais recente'}
+              Version 1.3
             </span>
             <span class="text-xs text-[#8a8f98] font-mono">
               26 de Noviembre, 2026 &bull; 05:45 AM IST (00:15 UTC)

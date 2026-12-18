@@ -2,11 +2,11 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 
-const title = 'Terms of Service - YearsDays';
-const description = 'Terms and conditions governing the use of YearsDays.';
+const title = 'Terms of Service';
+const description = 'Read the terms for using YearsDays age calculators, date tools, educational content and private browser-based calculation features.';
 ---
 
-<BaseLayout title={title} description={description} lang="en" currentPath="/terms/">
+<BaseLayout title={title} description={description} lang="en" currentPath="/terms/" pageType="webpage" noindex={true} breadcrumbs={[{ label: 'Terms of Service' }]}>
   <div class="space-y-6">
     <Breadcrumbs lang="en" items={[{ label: 'Terms of Service' }]} />
 

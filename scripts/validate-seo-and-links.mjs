@@ -69,9 +69,10 @@ for (const filePath of htmlFiles) {
     errorsCount++;
   }
 
-  // 4. Verify Canonical Tag (Trailing Slash)
+  // 4. Verify Canonical Tag (Trailing Slash) on indexable pages
+  const isNoindex = /<meta\s+name=["']robots["']\s+content=["'][^"']*noindex/i.test(content);
   const canonicalMatch = content.match(/<link\s+rel=["']canonical["']\s+href=["']([^"']*)["']/i);
-  if (!canonicalMatch && !relPath.includes('404')) {
+  if (!canonicalMatch && !relPath.includes('404') && !isNoindex) {
     console.error(`❌ [${relPath}]: Missing canonical tag`);
     errorsCount++;
   } else if (canonicalMatch) {

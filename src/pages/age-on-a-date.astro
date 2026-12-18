@@ -10,8 +10,8 @@ const alternateUrls = {
   pt: '/pt/idade-em-uma-data/',
 };
 
-const title = 'Age on a Specific Date Calculator: Cutoff & Past Age';
-const description = 'Calculate your exact age on any past, present, or future cutoff date. Ideal for civil service exams, school admissions, job applications, and retirement.';
+const title = 'Age on a Specific Date Calculator';
+const description = 'Calculate your exact age on any past or future date for forms, exams, eligibility cutoffs and official applications. Private client-side calculation.';
 
 const faqItems = [
   {
@@ -60,6 +60,8 @@ const faqJsonLd = {
   lang="en"
   currentPath="/age-on-a-date/"
   alternateUrls={alternateUrls}
+  pageType="calculator"
+  breadcrumbs={[{ label: 'Tools', href: '/tools/' }, { label: 'Age on a Specific Date' }]}
   jsonLd={[faqJsonLd]}
 >
   <div class="space-y-10">
@@ -125,7 +127,7 @@ const faqJsonLd = {
           In competitive entrance examinations, civil service posts, and public recruitment drives worldwide, age criteria are strictly evaluated on a fixed statutory cutoff date. For example, major public bodies such as the Union Public Service Commission (<a href="https://upsc.gov.in" target="_blank" rel="noopener noreferrer" class="text-[#5e6ad2] hover:underline">upsc.gov.in</a>) and the Staff Selection Commission (<a href="https://ssc.gov.in" target="_blank" rel="noopener noreferrer" class="text-[#5e6ad2] hover:underline">ssc.gov.in</a>) in India prescribe explicit qualifying dates (frequently August 1 or January 1).
         </p>
         <p class="text-[#8a8f98]">
-          Candidates must meet minimum and maximum age thresholds on that exact date. You can also explore our <a href="/" class="text-[#5e6ad2] hover:underline">Age Calculator</a> for your current age, or use the <a href="/tools/days-between-dates/" class="text-[#5e6ad2] hover:underline">Days Between Dates Calculator</a> to audit notice windows.
+          Candidates must meet minimum and maximum age thresholds on that exact date. You can also explore our <a href="/" class="text-[#5e6ad2] hover:underline">Age Calculator</a> for your current age, see your total <a href="/days-alive/" class="text-[#5e6ad2] hover:underline">Days Alive</a>, or use the <a href="/tools/days-between-dates/" class="text-[#5e6ad2] hover:underline">Days Between Dates Calculator</a> to audit notice windows.
         </p>
       </div>
 

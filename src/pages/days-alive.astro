@@ -11,7 +11,7 @@ const alternateUrls = {
 };
 
 const title = 'Days Alive Calculator: How Many Days Old Are You?';
-const description = 'Discover the exact number of days, hours, and minutes you have lived on Earth. Calculate your next 10,000-day milestone with our private, real-time tool.';
+const description = 'Find exactly how many days you have lived, your next 10,000-day milestone, total hours, minutes and life statistics. Private browser-based calculator.';
 
 const faqItems = [
   {
@@ -60,6 +60,8 @@ const faqJsonLd = {
   lang="en"
   currentPath="/days-alive/"
   alternateUrls={alternateUrls}
+  pageType="calculator"
+  breadcrumbs={[{ label: 'Tools', href: '/tools/' }, { label: 'Days Alive Calculator' }]}
   jsonLd={[faqJsonLd]}
 >
   <div class="space-y-10">
@@ -155,7 +157,7 @@ const faqJsonLd = {
           Related Date Tools
         </h2>
         <p class="text-[#8a8f98]">
-          Explore our <a href="/" class="text-[#5e6ad2] hover:underline">Age Calculator</a> for discrete years, months, and days, or calculate duration between arbitrary calendar dates with the <a href="/tools/days-between-dates/" class="text-[#5e6ad2] hover:underline">Days Between Dates Calculator</a>. You can also track your next anniversary with the <a href="/tools/birthday-countdown/" class="text-[#5e6ad2] hover:underline">Birthday Countdown</a>.
+          Explore our <a href="/" class="text-[#5e6ad2] hover:underline">Age Calculator</a> for discrete years, months, and days, check your <a href="/age-on-a-date/" class="text-[#5e6ad2] hover:underline">Age on a Specific Date</a>, or calculate duration between arbitrary calendar dates with the <a href="/tools/days-between-dates/" class="text-[#5e6ad2] hover:underline">Days Between Dates Calculator</a>. You can also track your next anniversary with the <a href="/tools/birthday-countdown/" class="text-[#5e6ad2] hover:underline">Birthday Countdown</a>.
         </p>
       </div>
 

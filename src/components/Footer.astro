@@ -9,6 +9,8 @@ const { lang } = Astro.props;
 const t = getTranslations(lang);
 
 const links = [
+  { href: getLocalizedPath('tools', lang), label: t.nav.tools },
+  { href: '/blog/', label: 'Guides' },
   { href: getLocalizedPath('about', lang), label: t.nav.about },
   { href: getLocalizedPath('contact', lang), label: t.nav.contact },
   { href: getLocalizedPath('updates', lang), label: t.nav.updates },

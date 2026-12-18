@@ -26,9 +26,14 @@ const titles: Record<string, string> = {
 };
 
 const title = titles[lang] || `${t.nav.privacy} - YearsDays`;
+const descriptions: Record<string, string> = {
+  es: 'Lee cómo YearsDays protege tu privacidad. Los cálculos de edad y fechas se ejecutan localmente en tu navegador sin almacenar fechas.',
+  pt: 'Leia como o YearsDays protege sua privacidade. Os cálculos de idade e datas são executados localmente no navegador sem armazenar datas.',
+};
+const description = descriptions[lang] || descriptions.es;
 ---
 
-<BaseLayout title={title} description={t.cookie.text} lang={lang} currentPath={`/${lang}/privacy/`}>
+<BaseLayout title={title} description={description} lang={lang} currentPath={`/${lang}/privacy/`} pageType="webpage" noindex={true} breadcrumbs={[{ label: t.nav.privacy }]}>
   <div class="space-y-6">
     <Breadcrumbs lang={lang} items={[{ label: t.nav.privacy }]} />
 

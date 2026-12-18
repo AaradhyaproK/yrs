@@ -26,9 +26,14 @@ const titles: Record<string, string> = {
 };
 
 const title = titles[lang] || `${t.nav.cookies} - YearsDays`;
+const descriptions: Record<string, string> = {
+  es: 'Consulta la política de cookies de YearsDays y conoce cómo el sitio gestiona la privacidad, los cálculos locales y el consentimiento.',
+  pt: 'Leia a política de cookies do YearsDays e saiba como o site lida com privacidade, cálculos locais e consentimento de dados.',
+};
+const description = descriptions[lang] || descriptions.es;
 ---
 
-<BaseLayout title={title} description={t.cookie.text} lang={lang} currentPath={`/${lang}/cookies/`}>
+<BaseLayout title={title} description={description} lang={lang} currentPath={`/${lang}/cookies/`} pageType="webpage" noindex={true} breadcrumbs={[{ label: t.nav.cookies }]}>
   <div class="space-y-6">
     <Breadcrumbs lang={lang} items={[{ label: t.nav.cookies }]} />
 

@@ -3,10 +3,59 @@ import { calculatePetAge, type DogSize, type PetAgeResult } from '../../lib/date
 import { type SupportedLocale } from '../../i18n/utils';
 import InterestingFactsCard from '../InterestingFactsCard';
 
+const LABELS = {
+  en: {
+    species: 'Species',
+    dog: 'Canine (Dog)',
+    cat: 'Feline (Cat)',
+    petAge: 'Pet Age (Calendar Years)',
+    dogSize: 'Dog Size / Weight Class',
+    small: 'Small (< 20 lbs / 9 kg)',
+    medium: 'Medium (21–50 lbs / 10–23 kg)',
+    large: 'Large (51–90 lbs / 24–40 kg)',
+    giant: 'Giant (> 90 lbs / 41+ kg)',
+    equivAge: 'Equivalent Human Age',
+    humanYears: 'human years',
+    vetStage: 'Veterinary Stage:',
+    standard: 'Standard:',
+  },
+  es: {
+    species: 'Especie',
+    dog: 'Canino (Perro)',
+    cat: 'Felino (Gato)',
+    petAge: 'Edad de la Mascota (Años Calendario)',
+    dogSize: 'Tamaño / Peso del Perro',
+    small: 'Pequeño (< 9 kg / 20 lbs)',
+    medium: 'Mediano (10–23 kg / 21–50 lbs)',
+    large: 'Grande (24–40 kg / 51–90 lbs)',
+    giant: 'Gigante (> 41 kg / 90+ lbs)',
+    equivAge: 'Edad Humana Equivalente',
+    humanYears: 'años humanos',
+    vetStage: 'Etapa Veterinaria:',
+    standard: 'Estándar:',
+  },
+  pt: {
+    species: 'Espécie',
+    dog: 'Canino (Cão)',
+    cat: 'Felino (Gato)',
+    petAge: 'Idade do Pet (Anos de Calendário)',
+    dogSize: 'Porte / Peso do Cão',
+    small: 'Pequeno (< 9 kg / 20 lbs)',
+    medium: 'Médio (10–23 kg / 21–50 lbs)',
+    large: 'Grande (24–40 kg / 51–90 lbs)',
+    giant: 'Gigante (> 41 kg / 90+ lbs)',
+    equivAge: 'Idade Humana Equivalente',
+    humanYears: 'anos humanos',
+    vetStage: 'Fase Veterinária:',
+    standard: 'Padrão:',
+  },
+};
+
 export default function PetAgeCalculator({ lang }: { lang: SupportedLocale }) {
   const [species, setSpecies] = useState<'dog' | 'cat'>('dog');
   const [petYears, setPetYears] = useState('3');
   const [dogSize, setDogSize] = useState<DogSize>('medium');
+  const t = LABELS[lang as keyof typeof LABELS] || LABELS.en;
 
   const [result, setResult] = useState<PetAgeResult>(() =>
     calculatePetAge('dog', 3, 'medium')
@@ -18,7 +67,7 @@ export default function PetAgeCalculator({ lang }: { lang: SupportedLocale }) {
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
           <div>
             <label class="block text-xs uppercase font-medium text-[#8a8f98] tracking-wider mb-2">
-              Species
+              {t.species}
             </label>
             <div class="flex gap-2">
               <button
@@ -30,7 +79,7 @@ export default function PetAgeCalculator({ lang }: { lang: SupportedLocale }) {
                     : 'bg-[#141516] border border-[#23252a] text-[#8a8f98] hover:text-[#f7f8f8]'
                 }`}
               >
-                Canine (Dog)
+                {t.dog}
               </button>
               <button
                 type="button"
@@ -41,18 +90,18 @@ export default function PetAgeCalculator({ lang }: { lang: SupportedLocale }) {
                     : 'bg-[#141516] border border-[#23252a] text-[#8a8f98] hover:text-[#f7f8f8]'
                 }`}
               >
-                Feline (Cat)
+                {t.cat}
               </button>
             </div>
           </div>
 
           <div>
             <label htmlFor="pet-calendar-years" class="block text-xs uppercase font-medium text-[#8a8f98] tracking-wider mb-2">
-              Pet Age (Calendar Years)
+              {t.petAge}
             </label>
             <input
               id="pet-calendar-years"
-              aria-label="Pet Age (Calendar Years)"
+              aria-label={t.petAge}
               type="number"
               min="0.5"
               step="0.5"
@@ -70,11 +119,11 @@ export default function PetAgeCalculator({ lang }: { lang: SupportedLocale }) {
           {species === 'dog' && (
             <div>
               <label htmlFor="dog-weight-size" class="block text-xs uppercase font-medium text-[#8a8f98] tracking-wider mb-2">
-                Dog Size / Weight Class
+                {t.dogSize}
               </label>
               <select
                 id="dog-weight-size"
-                aria-label="Dog Size / Weight Class"
+                aria-label={t.dogSize}
                 value={dogSize}
                 onChange={(e) => {
                   const val = (e.target as HTMLSelectElement).value as DogSize;
@@ -83,10 +132,10 @@ export default function PetAgeCalculator({ lang }: { lang: SupportedLocale }) {
                 }}
                 class="w-full px-3 py-2 rounded-[8px] border border-[#23252a] bg-[#010102] text-[#f7f8f8] text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5e6ad2]"
               >
-                <option value="small" class="bg-[#0f1011]">Small (&lt; 20 lbs / 9 kg)</option>
-                <option value="medium" class="bg-[#0f1011]">Medium (21–50 lbs / 10–23 kg)</option>
-                <option value="large" class="bg-[#0f1011]">Large (51–90 lbs / 24–40 kg)</option>
-                <option value="giant" class="bg-[#0f1011]">Giant (&gt; 90 lbs / 41+ kg)</option>
+                <option value="small" class="bg-[#0f1011]">{t.small}</option>
+                <option value="medium" class="bg-[#0f1011]">{t.medium}</option>
+                <option value="large" class="bg-[#0f1011]">{t.large}</option>
+                <option value="giant" class="bg-[#0f1011]">{t.giant}</option>
               </select>
             </div>
           )}
@@ -96,16 +145,16 @@ export default function PetAgeCalculator({ lang }: { lang: SupportedLocale }) {
       {result && (
         <div class="bg-[#0f1011] border border-[#23252a] rounded-[12px] p-6 sm:p-8 text-[#f7f8f8] space-y-4">
           <div class="text-xs uppercase tracking-wider font-mono text-[#5e6ad2] font-semibold">
-            Equivalent Human Age
+            {t.equivAge}
           </div>
           <div class="text-3xl sm:text-5xl font-mono font-semibold tracking-tight">
-            &asymp; {result.humanYears} <span class="text-sm sm:text-base font-normal text-[#8a8f98]">human years</span>
+            &asymp; {result.humanYears} <span class="text-sm sm:text-base font-normal text-[#8a8f98]">{t.humanYears}</span>
           </div>
           <div class="pt-4 text-xs text-[#8a8f98] border-t border-[#18191a] flex flex-wrap items-center justify-between gap-2">
             <div>
-              <span class="text-[#d0d6e0] font-medium">Veterinary Stage:</span> {result.lifeStage}
+              <span class="text-[#d0d6e0] font-medium">{t.vetStage}</span> {result.lifeStage}
             </div>
-            <div class="font-mono text-[#62666d]">Standard: {result.guidelinesSource}</div>
+            <div class="font-mono text-[#62666d]">{t.standard} {result.guidelinesSource}</div>
           </div>
         </div>
       )}

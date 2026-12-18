@@ -2,11 +2,11 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 
-const title = 'Privacy Policy - YearsDays';
-const description = 'Our clear, transparent privacy policy. 100% client-side calculations, zero birthdate retention, GDPR, LGPD, and advertising policies.';
+const title = 'Privacy Policy';
+const description = 'Read how YearsDays protects privacy. Age and date calculations run locally in your browser and birthdates are not stored or transmitted.';
 ---
 
-<BaseLayout title={title} description={description} lang="en" currentPath="/privacy/">
+<BaseLayout title={title} description={description} lang="en" currentPath="/privacy/" pageType="webpage" noindex={true} breadcrumbs={[{ label: 'Privacy Policy' }]}>
   <div class="space-y-6">
     <Breadcrumbs lang="en" items={[{ label: 'Privacy Policy' }]} />
 

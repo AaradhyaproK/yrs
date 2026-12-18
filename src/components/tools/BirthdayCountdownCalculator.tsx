@@ -9,10 +9,50 @@ interface Props {
   lang?: SupportedLocale;
 }
 
+const LABELS = {
+  en: {
+    enterBday: 'Enter Your Birthday (Month & Day)',
+    day: 'Day',
+    month: 'Month',
+    nextCountdown: 'Next Birthday Countdown',
+    happyBirthday: 'Happy Birthday! Today is your milestone day.',
+    days: 'Days',
+    hours: 'Hours',
+    mins: 'Mins',
+    secs: 'Secs',
+    upcoming: 'Upcoming 5 Birthdays (Day of Week)',
+  },
+  es: {
+    enterBday: 'Ingresa tu Cumpleaños (Mes y Día)',
+    day: 'Día',
+    month: 'Mes',
+    nextCountdown: 'Cuenta Regresiva para tu Próximo Cumpleaños',
+    happyBirthday: '¡Feliz Cumpleaños! Hoy es tu día especial.',
+    days: 'Días',
+    hours: 'Horas',
+    mins: 'Min',
+    secs: 'Seg',
+    upcoming: 'Próximos 5 Cumpleaños (Día de la Semana)',
+  },
+  pt: {
+    enterBday: 'Informe seu Aniversário (Mês e Dia)',
+    day: 'Dia',
+    month: 'Mês',
+    nextCountdown: 'Contagem Regressiva para o Próximo Aniversário',
+    happyBirthday: 'Feliz Aniversário! Hoje é o seu grande dia.',
+    days: 'Dias',
+    hours: 'Horas',
+    mins: 'Min',
+    secs: 'Seg',
+    upcoming: 'Próximos 5 Aniversários (Dia da Semana)',
+  },
+};
+
 export default function BirthdayCountdownCalculator({ initialDay = 15, initialMonth = 6, lang = 'en' }: Props) {
   const [day, setDay] = useState(String(initialDay));
   const [month, setMonth] = useState(String(initialMonth));
   const [details, setDetails] = useState<BirthdayCountdownDetails | null>(null);
+  const t = LABELS[lang as keyof typeof LABELS] || LABELS.en;
 
   const calculate = () => {
     const d = parseInt(day, 10);
@@ -46,34 +86,34 @@ export default function BirthdayCountdownCalculator({ initialDay = 15, initialMo
     <div class="space-y-6">
       <div class="bg-[#0f1011] border border-[#23252a] p-6 rounded-[12px] space-y-4">
         <label class="block text-xs uppercase font-medium text-[#8a8f98] tracking-wider">
-          Enter Your Birthday (Month &amp; Day)
+          {t.enterBday}
         </label>
         <div class="flex items-center gap-3">
           <div class="flex-1">
-            <label htmlFor="bday-countdown-day" class="block text-[11px] text-[#62666d] mb-1 font-mono uppercase">Day</label>
+            <label htmlFor="bday-countdown-day" class="block text-[11px] text-[#62666d] mb-1 font-mono uppercase">{t.day}</label>
             <input
               id="bday-countdown-day"
-              aria-label="Birthday Day"
+              aria-label={t.day}
               type="number"
               min="1"
               max="31"
               value={day}
               onInput={(e) => setDay((e.target as HTMLInputElement).value)}
-              placeholder="Day"
+              placeholder={t.day}
               class="w-full px-3 py-2 text-center rounded-[8px] border border-[#23252a] bg-[#010102] text-[#f7f8f8] text-sm font-mono focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5e6ad2]"
             />
           </div>
           <div class="flex-1">
-            <label htmlFor="bday-countdown-month" class="block text-[11px] text-[#62666d] mb-1 font-mono uppercase">Month</label>
+            <label htmlFor="bday-countdown-month" class="block text-[11px] text-[#62666d] mb-1 font-mono uppercase">{t.month}</label>
             <input
               id="bday-countdown-month"
-              aria-label="Birthday Month"
+              aria-label={t.month}
               type="number"
               min="1"
               max="12"
               value={month}
               onInput={(e) => setMonth((e.target as HTMLInputElement).value)}
-              placeholder="Month"
+              placeholder={t.month}
               class="w-full px-3 py-2 text-center rounded-[8px] border border-[#23252a] bg-[#010102] text-[#f7f8f8] text-sm font-mono focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5e6ad2]"
             />
           </div>
@@ -84,29 +124,29 @@ export default function BirthdayCountdownCalculator({ initialDay = 15, initialMo
         <div class="space-y-4">
           <div class="bg-[#0f1011] border border-[#23252a] rounded-[12px] p-6 sm:p-8 text-[#f7f8f8] shadow-sm space-y-4 text-center">
             <div class="text-xs uppercase tracking-wider text-[#5e6ad2] font-semibold font-mono">
-              Next Birthday Countdown
+              {t.nextCountdown}
             </div>
             {details.isToday ? (
               <div class="text-2xl sm:text-3xl font-semibold text-[#f7f8f8] py-4">
-                Happy Birthday! Today is your milestone day.
+                {t.happyBirthday}
               </div>
             ) : (
               <div class="grid grid-cols-4 gap-2 sm:gap-3 py-2">
                 <div class="p-4 bg-[#141516] border border-[#23252a] rounded-[8px]">
                   <div class="text-2xl sm:text-4xl font-mono font-semibold text-[#f7f8f8]">{details.daysRemaining}</div>
-                  <div class="text-[10px] uppercase font-mono text-[#8a8f98] mt-1">Days</div>
+                  <div class="text-[10px] uppercase font-mono text-[#8a8f98] mt-1">{t.days}</div>
                 </div>
                 <div class="p-4 bg-[#141516] border border-[#23252a] rounded-[8px]">
                   <div class="text-2xl sm:text-4xl font-mono font-semibold text-[#f7f8f8]">{details.hoursRemaining}</div>
-                  <div class="text-[10px] uppercase font-mono text-[#8a8f98] mt-1">Hours</div>
+                  <div class="text-[10px] uppercase font-mono text-[#8a8f98] mt-1">{t.hours}</div>
                 </div>
                 <div class="p-4 bg-[#141516] border border-[#23252a] rounded-[8px]">
                   <div class="text-2xl sm:text-4xl font-mono font-semibold text-[#f7f8f8]">{details.minutesRemaining}</div>
-                  <div class="text-[10px] uppercase font-mono text-[#8a8f98] mt-1">Mins</div>
+                  <div class="text-[10px] uppercase font-mono text-[#8a8f98] mt-1">{t.mins}</div>
                 </div>
                 <div class="p-4 bg-[#141516] border border-[#23252a] rounded-[8px]">
                   <div class="text-2xl sm:text-4xl font-mono font-semibold text-[#f7f8f8]">{details.secondsRemaining}</div>
-                  <div class="text-[10px] uppercase font-mono text-[#8a8f98] mt-1">Secs</div>
+                  <div class="text-[10px] uppercase font-mono text-[#8a8f98] mt-1">{t.secs}</div>
                 </div>
               </div>
             )}
@@ -114,20 +154,19 @@ export default function BirthdayCountdownCalculator({ initialDay = 15, initialMo
 
           <div class="bg-[#0f1011] border border-[#23252a] p-5 rounded-[12px] space-y-3">
             <h3 class="text-xs font-semibold text-[#8a8f98] uppercase font-mono tracking-wider">
-              Upcoming 5 Birthdays (Day of Week)
+              {t.upcoming}
             </h3>
             <div class="grid grid-cols-2 sm:grid-cols-5 gap-2 text-center text-xs">
               {details.upcomingDaysOfWeek.map((item) => (
-                <div key={item.year} class="p-3 bg-[#141516] border border-[#23252a] rounded-[8px]">
-                  <div class="font-mono font-medium text-[#f7f8f8]">{item.year}</div>
+                <div class="p-2.5 bg-[#141516] border border-[#23252a] rounded-[8px]">
+                  <div class="font-mono font-semibold text-[#f7f8f8]">{item.year}</div>
                   <div class="text-[#8a8f98] mt-0.5">{item.dayName}</div>
                 </div>
               ))}
             </div>
           </div>
 
-          {/* Interesting Facts Component */}
-          <InterestingFactsCard days={details.daysRemaining || 365} lang={lang} />
+          <InterestingFactsCard days={details.daysRemaining} lang={lang} />
         </div>
       )}
     </div>

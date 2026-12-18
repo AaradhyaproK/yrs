@@ -7,8 +7,8 @@ import ToolsHub from '../components/ToolsHub.astro';
 const entry = await getEntry('editorial', 'en');
 const { Content } = entry ? await entry.render() : { Content: null };
 
-const title = entry?.data.title || 'Age Calculator: How Old Am I? - YearsDays';
-const description = entry?.data.description || 'Free, private online age calculator. Calculate exact age in years, months, days, hours, and minutes with 100% client-side privacy.';
+const title = entry?.data.title || 'Age Calculator: Exact Age in Years, Months and Days';
+const description = entry?.data.description || 'Calculate your exact age in years, months, days, hours and minutes. Private age calculator with leap year handling and no stored birthdate data.';
 
 const faqItems = entry?.data.faq || [];
 const faqJsonLd = {
@@ -30,6 +30,7 @@ const faqJsonLd = {
   description={description}
   lang="en"
   currentPath="/"
+  pageType="home"
   jsonLd={[faqJsonLd]}
 >
   <div class="space-y-10">
