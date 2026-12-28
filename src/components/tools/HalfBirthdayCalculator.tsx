@@ -1,4 +1,6 @@
-import { useState, useEffect } from 'preact/hooks';
+'use client';
+
+import { useState, useEffect } from 'react';
 import { calculateHalfBirthday, type HalfBirthdayResult } from '../../lib/dateTools';
 import { formatNumber, type SupportedLocale } from '../../i18n/utils';
 import InterestingFactsCard from '../InterestingFactsCard';
@@ -45,14 +47,14 @@ export default function HalfBirthdayCalculator({ lang }: { lang: SupportedLocale
     : ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 
   return (
-    <div class="space-y-6">
-      <div class="bg-[#0f1011] p-6 rounded-[12px] border border-[#23252a] space-y-4">
-        <label class="block text-xs uppercase font-medium text-[#8a8f98] tracking-wider mb-2">
+    <div className="space-y-6">
+      <div className="bg-[#0f1011] p-6 rounded-[12px] border border-[#23252a] space-y-4">
+        <label className="block text-xs uppercase font-medium text-[#8a8f98] tracking-wider mb-2">
           {labels.title}
         </label>
-        <div class="grid grid-cols-3 gap-2">
+        <div className="grid grid-cols-3 gap-2">
           <div>
-            <span class="block text-[11px] font-mono text-[#8a8f98] uppercase mb-1">
+            <span className="block text-[11px] font-mono text-[#8a8f98] uppercase mb-1">
               {labels.day}
             </span>
             <input
@@ -60,14 +62,14 @@ export default function HalfBirthdayCalculator({ lang }: { lang: SupportedLocale
               min="1"
               max="31"
               value={day}
-              onInput={(e) => setDay((e.target as HTMLInputElement).value)}
+              onChange={(e) => setDay((e.target as HTMLInputElement).value)}
               placeholder="DD"
               aria-label={labels.day}
-              class="w-full px-2.5 py-2 text-center rounded-[8px] border border-[#23252a] bg-[#010102] text-[#f7f8f8] text-sm font-mono focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5e6ad2]"
+              className="w-full px-2.5 py-2 text-center rounded-[8px] border border-[#23252a] bg-[#010102] text-[#f7f8f8] text-sm font-mono focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5e6ad2]"
             />
           </div>
           <div>
-            <span class="block text-[11px] font-mono text-[#8a8f98] uppercase mb-1">
+            <span className="block text-[11px] font-mono text-[#8a8f98] uppercase mb-1">
               {labels.month}
             </span>
             <input
@@ -75,14 +77,14 @@ export default function HalfBirthdayCalculator({ lang }: { lang: SupportedLocale
               min="1"
               max="12"
               value={month}
-              onInput={(e) => setMonth((e.target as HTMLInputElement).value)}
+              onChange={(e) => setMonth((e.target as HTMLInputElement).value)}
               placeholder="MM"
               aria-label={labels.month}
-              class="w-full px-2.5 py-2 text-center rounded-[8px] border border-[#23252a] bg-[#010102] text-[#f7f8f8] text-sm font-mono focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5e6ad2]"
+              className="w-full px-2.5 py-2 text-center rounded-[8px] border border-[#23252a] bg-[#010102] text-[#f7f8f8] text-sm font-mono focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5e6ad2]"
             />
           </div>
           <div>
-            <span class="block text-[11px] font-mono text-[#8a8f98] uppercase mb-1">
+            <span className="block text-[11px] font-mono text-[#8a8f98] uppercase mb-1">
               {labels.year}
             </span>
             <input
@@ -90,27 +92,27 @@ export default function HalfBirthdayCalculator({ lang }: { lang: SupportedLocale
               min="1900"
               max="2100"
               value={year}
-              onInput={(e) => setYear((e.target as HTMLInputElement).value)}
+              onChange={(e) => setYear((e.target as HTMLInputElement).value)}
               placeholder="YYYY"
               aria-label={labels.year}
-              class="w-full px-2.5 py-2 text-center rounded-[8px] border border-[#23252a] bg-[#010102] text-[#f7f8f8] text-sm font-mono focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5e6ad2]"
+              className="w-full px-2.5 py-2 text-center rounded-[8px] border border-[#23252a] bg-[#010102] text-[#f7f8f8] text-sm font-mono focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5e6ad2]"
             />
           </div>
         </div>
       </div>
 
       {result && (
-        <div class="space-y-6">
-          <div class="bg-[#0f1011] border border-[#23252a] rounded-[12px] p-6 sm:p-8 text-[#f7f8f8] space-y-4">
-            <div class="text-xs uppercase tracking-wider text-[#5e6ad2] font-semibold font-mono">
+        <div className="space-y-6">
+          <div className="bg-[#0f1011] border border-[#23252a] rounded-[12px] p-6 sm:p-8 text-[#f7f8f8] space-y-4">
+            <div className="text-xs uppercase tracking-wider text-[#5e6ad2] font-semibold font-mono">
               {labels.annualTitle}
             </div>
-            <div class="text-3xl sm:text-5xl font-mono font-semibold tracking-tight">
+            <div className="text-3xl sm:text-5xl font-mono font-semibold tracking-tight">
               {isEs || isPt
                 ? `${result.halfDay} de ${monthNames[result.halfMonth - 1]}`
                 : `${monthNames[result.halfMonth - 1]} ${result.halfDay}`}
             </div>
-            <div class="pt-3 text-xs text-[#8a8f98] border-t border-[#18191a]">
+            <div className="pt-3 text-xs text-[#8a8f98] border-t border-[#18191a]">
               {labels.nextPrefix} {result.nextHalfBirthday.toISOString().slice(0, 10)} ({formatNumber(result.daysRemaining, lang)} {labels.daysAwaySuffix})
             </div>
           </div>

@@ -1,4 +1,6 @@
-import { useState } from 'preact/hooks';
+'use client';
+
+import { useState } from 'react';
 import { calculatePetAge, type DogSize, type PetAgeResult } from '../../lib/dateTools';
 import { type SupportedLocale } from '../../i18n/utils';
 import InterestingFactsCard from '../InterestingFactsCard';
@@ -62,18 +64,18 @@ export default function PetAgeCalculator({ lang }: { lang: SupportedLocale }) {
   );
 
   return (
-    <div class="space-y-6">
-      <div class="bg-[#0f1011] p-6 rounded-[12px] border border-[#23252a] space-y-4">
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+    <div className="space-y-6">
+      <div className="bg-[#0f1011] p-6 rounded-[12px] border border-[#23252a] space-y-4">
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
           <div>
-            <label class="block text-xs uppercase font-medium text-[#8a8f98] tracking-wider mb-2">
+            <label className="block text-xs uppercase font-medium text-[#8a8f98] tracking-wider mb-2">
               {t.species}
             </label>
-            <div class="flex gap-2">
+            <div className="flex gap-2">
               <button
                 type="button"
                 onClick={() => { setSpecies('dog'); setResult(calculatePetAge('dog', parseFloat(petYears) || 1, dogSize)); }}
-                class={`flex-1 py-2 rounded-[8px] text-xs font-medium transition-colors ${
+                className={`flex-1 py-2 rounded-[8px] text-xs font-medium transition-colors ${
                   species === 'dog'
                     ? 'bg-[#5e6ad2] text-white shadow-sm'
                     : 'bg-[#141516] border border-[#23252a] text-[#8a8f98] hover:text-[#f7f8f8]'
@@ -84,7 +86,7 @@ export default function PetAgeCalculator({ lang }: { lang: SupportedLocale }) {
               <button
                 type="button"
                 onClick={() => { setSpecies('cat'); setResult(calculatePetAge('cat', parseFloat(petYears) || 1)); }}
-                class={`flex-1 py-2 rounded-[8px] text-xs font-medium transition-colors ${
+                className={`flex-1 py-2 rounded-[8px] text-xs font-medium transition-colors ${
                   species === 'cat'
                     ? 'bg-[#5e6ad2] text-white shadow-sm'
                     : 'bg-[#141516] border border-[#23252a] text-[#8a8f98] hover:text-[#f7f8f8]'
@@ -96,7 +98,7 @@ export default function PetAgeCalculator({ lang }: { lang: SupportedLocale }) {
           </div>
 
           <div>
-            <label htmlFor="pet-calendar-years" class="block text-xs uppercase font-medium text-[#8a8f98] tracking-wider mb-2">
+            <label htmlFor="pet-calendar-years" className="block text-xs uppercase font-medium text-[#8a8f98] tracking-wider mb-2">
               {t.petAge}
             </label>
             <input
@@ -107,18 +109,18 @@ export default function PetAgeCalculator({ lang }: { lang: SupportedLocale }) {
               step="0.5"
               max="30"
               value={petYears}
-              onInput={(e) => {
+              onChange={(e) => {
                 const val = (e.target as HTMLInputElement).value;
                 setPetYears(val);
                 setResult(calculatePetAge(species, parseFloat(val) || 1, dogSize));
               }}
-              class="w-full px-3 py-2 text-center rounded-[8px] border border-[#23252a] bg-[#010102] text-[#f7f8f8] text-sm font-mono focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5e6ad2]"
+              className="w-full px-3 py-2 text-center rounded-[8px] border border-[#23252a] bg-[#010102] text-[#f7f8f8] text-sm font-mono focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5e6ad2]"
             />
           </div>
 
           {species === 'dog' && (
             <div>
-              <label htmlFor="dog-weight-size" class="block text-xs uppercase font-medium text-[#8a8f98] tracking-wider mb-2">
+              <label htmlFor="dog-weight-size" className="block text-xs uppercase font-medium text-[#8a8f98] tracking-wider mb-2">
                 {t.dogSize}
               </label>
               <select
@@ -130,12 +132,12 @@ export default function PetAgeCalculator({ lang }: { lang: SupportedLocale }) {
                   setDogSize(val);
                   setResult(calculatePetAge('dog', parseFloat(petYears) || 1, val));
                 }}
-                class="w-full px-3 py-2 rounded-[8px] border border-[#23252a] bg-[#010102] text-[#f7f8f8] text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5e6ad2]"
+                className="w-full px-3 py-2 rounded-[8px] border border-[#23252a] bg-[#010102] text-[#f7f8f8] text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5e6ad2]"
               >
-                <option value="small" class="bg-[#0f1011]">{t.small}</option>
-                <option value="medium" class="bg-[#0f1011]">{t.medium}</option>
-                <option value="large" class="bg-[#0f1011]">{t.large}</option>
-                <option value="giant" class="bg-[#0f1011]">{t.giant}</option>
+                <option value="small" className="bg-[#0f1011]">{t.small}</option>
+                <option value="medium" className="bg-[#0f1011]">{t.medium}</option>
+                <option value="large" className="bg-[#0f1011]">{t.large}</option>
+                <option value="giant" className="bg-[#0f1011]">{t.giant}</option>
               </select>
             </div>
           )}
@@ -143,18 +145,18 @@ export default function PetAgeCalculator({ lang }: { lang: SupportedLocale }) {
       </div>
 
       {result && (
-        <div class="bg-[#0f1011] border border-[#23252a] rounded-[12px] p-6 sm:p-8 text-[#f7f8f8] space-y-4">
-          <div class="text-xs uppercase tracking-wider font-mono text-[#5e6ad2] font-semibold">
+        <div className="bg-[#0f1011] border border-[#23252a] rounded-[12px] p-6 sm:p-8 text-[#f7f8f8] space-y-4">
+          <div className="text-xs uppercase tracking-wider font-mono text-[#5e6ad2] font-semibold">
             {t.equivAge}
           </div>
-          <div class="text-3xl sm:text-5xl font-mono font-semibold tracking-tight">
-            &asymp; {result.humanYears} <span class="text-sm sm:text-base font-normal text-[#8a8f98]">{t.humanYears}</span>
+          <div className="text-3xl sm:text-5xl font-mono font-semibold tracking-tight">
+            &asymp; {result.humanYears} <span className="text-sm sm:text-base font-normal text-[#8a8f98]">{t.humanYears}</span>
           </div>
-          <div class="pt-4 text-xs text-[#8a8f98] border-t border-[#18191a] flex flex-wrap items-center justify-between gap-2">
+          <div className="pt-4 text-xs text-[#8a8f98] border-t border-[#18191a] flex flex-wrap items-center justify-between gap-2">
             <div>
-              <span class="text-[#d0d6e0] font-medium">{t.vetStage}</span> {result.lifeStage}
+              <span className="text-[#d0d6e0] font-medium">{t.vetStage}</span> {result.lifeStage}
             </div>
-            <div class="font-mono text-[#62666d]">{t.standard} {result.guidelinesSource}</div>
+            <div className="font-mono text-[#62666d]">{t.standard} {result.guidelinesSource}</div>
           </div>
         </div>
       )}

@@ -1,4 +1,6 @@
-import { useState, useEffect, useMemo } from 'preact/hooks';
+'use client';
+
+import { useState, useEffect, useMemo } from 'react';
 import { addSubtractDate, calculateDaysBetween, type TimeUnit, type DateOperation } from '../../lib/dateTools';
 import { type DateParts } from '../../lib/age';
 import { type SupportedLocale } from '../../i18n/utils';
@@ -79,15 +81,15 @@ export default function AddSubtractCalculator({ lang }: { lang: SupportedLocale 
   };
 
   return (
-    <div class="space-y-6">
-      <div class="bg-[#0f1011] p-6 rounded-[12px] border border-[#23252a] space-y-4">
+    <div className="space-y-6">
+      <div className="bg-[#0f1011] p-6 rounded-[12px] border border-[#23252a] space-y-4">
         <div>
-          <label class="block text-xs uppercase font-medium text-[#8a8f98] tracking-wider mb-2">
+          <label className="block text-xs uppercase font-medium text-[#8a8f98] tracking-wider mb-2">
             {labels.start}
           </label>
-          <div class="grid grid-cols-3 gap-2">
+          <div className="grid grid-cols-3 gap-2">
             <div>
-              <span class="block text-[11px] font-mono text-[#8a8f98] uppercase mb-1">
+              <span className="block text-[11px] font-mono text-[#8a8f98] uppercase mb-1">
                 {labels.day}
               </span>
               <input
@@ -95,14 +97,14 @@ export default function AddSubtractCalculator({ lang }: { lang: SupportedLocale 
                 min="1"
                 max="31"
                 value={day}
-                onInput={(e) => setDay((e.target as HTMLInputElement).value)}
+                onChange={(e) => setDay((e.target as HTMLInputElement).value)}
                 placeholder="DD"
                 aria-label={labels.day}
-                class="w-full px-2.5 py-2 text-center rounded-[8px] border border-[#23252a] bg-[#010102] text-[#f7f8f8] text-sm font-mono focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5e6ad2]"
+                className="w-full px-2.5 py-2 text-center rounded-[8px] border border-[#23252a] bg-[#010102] text-[#f7f8f8] text-sm font-mono focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5e6ad2]"
               />
             </div>
             <div>
-              <span class="block text-[11px] font-mono text-[#8a8f98] uppercase mb-1">
+              <span className="block text-[11px] font-mono text-[#8a8f98] uppercase mb-1">
                 {labels.month}
               </span>
               <input
@@ -110,14 +112,14 @@ export default function AddSubtractCalculator({ lang }: { lang: SupportedLocale 
                 min="1"
                 max="12"
                 value={month}
-                onInput={(e) => setMonth((e.target as HTMLInputElement).value)}
+                onChange={(e) => setMonth((e.target as HTMLInputElement).value)}
                 placeholder="MM"
                 aria-label={labels.month}
-                class="w-full px-2.5 py-2 text-center rounded-[8px] border border-[#23252a] bg-[#010102] text-[#f7f8f8] text-sm font-mono focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5e6ad2]"
+                className="w-full px-2.5 py-2 text-center rounded-[8px] border border-[#23252a] bg-[#010102] text-[#f7f8f8] text-sm font-mono focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5e6ad2]"
               />
             </div>
             <div>
-              <span class="block text-[11px] font-mono text-[#8a8f98] uppercase mb-1">
+              <span className="block text-[11px] font-mono text-[#8a8f98] uppercase mb-1">
                 {labels.year}
               </span>
               <input
@@ -125,25 +127,25 @@ export default function AddSubtractCalculator({ lang }: { lang: SupportedLocale 
                 min="1900"
                 max="2100"
                 value={year}
-                onInput={(e) => setYear((e.target as HTMLInputElement).value)}
+                onChange={(e) => setYear((e.target as HTMLInputElement).value)}
                 placeholder="YYYY"
                 aria-label={labels.year}
-                class="w-full px-2.5 py-2 text-center rounded-[8px] border border-[#23252a] bg-[#010102] text-[#f7f8f8] text-sm font-mono focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5e6ad2]"
+                className="w-full px-2.5 py-2 text-center rounded-[8px] border border-[#23252a] bg-[#010102] text-[#f7f8f8] text-sm font-mono focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5e6ad2]"
               />
             </div>
           </div>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
           <div>
-            <label class="block text-xs uppercase font-medium text-[#8a8f98] tracking-wider mb-2">
+            <label className="block text-xs uppercase font-medium text-[#8a8f98] tracking-wider mb-2">
               {labels.operation}
             </label>
-            <div class="flex gap-1 bg-[#010102] p-1 rounded-[8px] border border-[#23252a]">
+            <div className="flex gap-1 bg-[#010102] p-1 rounded-[8px] border border-[#23252a]">
               <button
                 type="button"
                 onClick={() => setOperation('add')}
-                class={`flex-1 py-1.5 text-xs font-medium rounded-[6px] transition-colors ${
+                className={`flex-1 py-1.5 text-xs font-medium rounded-[6px] transition-colors ${
                   operation === 'add' ? 'bg-[#141516] text-[#f7f8f8] border border-[#23252a]' : 'text-[#8a8f98] hover:text-[#f7f8f8]'
                 }`}
               >
@@ -152,7 +154,7 @@ export default function AddSubtractCalculator({ lang }: { lang: SupportedLocale 
               <button
                 type="button"
                 onClick={() => setOperation('subtract')}
-                class={`flex-1 py-1.5 text-xs font-medium rounded-[6px] transition-colors ${
+                className={`flex-1 py-1.5 text-xs font-medium rounded-[6px] transition-colors ${
                   operation === 'subtract' ? 'bg-[#141516] text-[#f7f8f8] border border-[#23252a]' : 'text-[#8a8f98] hover:text-[#f7f8f8]'
                 }`}
               >
@@ -162,7 +164,7 @@ export default function AddSubtractCalculator({ lang }: { lang: SupportedLocale 
           </div>
 
           <div>
-            <label htmlFor="add-sub-amount" class="block text-xs uppercase font-medium text-[#8a8f98] tracking-wider mb-2">
+            <label htmlFor="add-sub-amount" className="block text-xs uppercase font-medium text-[#8a8f98] tracking-wider mb-2">
               {labels.amount}
             </label>
             <input
@@ -171,13 +173,13 @@ export default function AddSubtractCalculator({ lang }: { lang: SupportedLocale 
               type="number"
               min="1"
               value={amount}
-              onInput={(e) => setAmount((e.target as HTMLInputElement).value)}
-              class="w-full px-3 py-2 text-center rounded-[8px] border border-[#23252a] bg-[#010102] text-[#f7f8f8] text-sm font-mono focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5e6ad2]"
+              onChange={(e) => setAmount((e.target as HTMLInputElement).value)}
+              className="w-full px-3 py-2 text-center rounded-[8px] border border-[#23252a] bg-[#010102] text-[#f7f8f8] text-sm font-mono focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5e6ad2]"
             />
           </div>
 
           <div>
-            <label htmlFor="add-sub-unit" class="block text-xs uppercase font-medium text-[#8a8f98] tracking-wider mb-2">
+            <label htmlFor="add-sub-unit" className="block text-xs uppercase font-medium text-[#8a8f98] tracking-wider mb-2">
               {labels.unit}
             </label>
             <select
@@ -185,33 +187,33 @@ export default function AddSubtractCalculator({ lang }: { lang: SupportedLocale 
               aria-label={labels.unit}
               value={unit}
               onChange={(e) => setUnit((e.target as HTMLSelectElement).value as TimeUnit)}
-              class="w-full px-3 py-2 rounded-[8px] border border-[#23252a] bg-[#010102] text-[#f7f8f8] text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5e6ad2]"
+              className="w-full px-3 py-2 rounded-[8px] border border-[#23252a] bg-[#010102] text-[#f7f8f8] text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5e6ad2]"
             >
-              <option value="days" class="bg-[#0f1011]">{labels.daysUnit}</option>
-              <option value="weeks" class="bg-[#0f1011]">{labels.weeksUnit}</option>
-              <option value="months" class="bg-[#0f1011]">{labels.monthsUnit}</option>
-              <option value="years" class="bg-[#0f1011]">{labels.yearsUnit}</option>
+              <option value="days" className="bg-[#0f1011]">{labels.daysUnit}</option>
+              <option value="weeks" className="bg-[#0f1011]">{labels.weeksUnit}</option>
+              <option value="months" className="bg-[#0f1011]">{labels.monthsUnit}</option>
+              <option value="years" className="bg-[#0f1011]">{labels.yearsUnit}</option>
             </select>
           </div>
         </div>
       </div>
 
       {error && (
-        <div class="p-3 bg-[#191a1b] border border-red-900/60 rounded-[8px] text-xs text-red-400 font-mono">
+        <div className="p-3 bg-[#191a1b] border border-red-900/60 rounded-[8px] text-xs text-red-400 font-mono">
           {error}
         </div>
       )}
 
       {result && (
-        <div class="space-y-6">
-          <div class="bg-[#0f1011] border border-[#23252a] rounded-[12px] p-6 sm:p-8 text-[#f7f8f8] space-y-4">
-            <div class="text-xs uppercase tracking-wider text-[#5e6ad2] font-semibold font-mono">
+        <div className="space-y-6">
+          <div className="bg-[#0f1011] border border-[#23252a] rounded-[12px] p-6 sm:p-8 text-[#f7f8f8] space-y-4">
+            <div className="text-xs uppercase tracking-wider text-[#5e6ad2] font-semibold font-mono">
               {labels.targetTitle}
             </div>
-            <div class="text-3xl sm:text-5xl font-mono font-semibold tracking-tight">
+            <div className="text-3xl sm:text-5xl font-mono font-semibold tracking-tight">
               {result.year}-{String(result.month).padStart(2, '0')}-{String(result.day).padStart(2, '0')}
             </div>
-            <div class="pt-3 text-xs text-[#8a8f98] border-t border-[#18191a]">
+            <div className="pt-3 text-xs text-[#8a8f98] border-t border-[#18191a]">
               {operation === 'add' ? (isEs ? 'Sumados' : isPt ? 'Somados' : 'Added') : (isEs ? 'Restados' : isPt ? 'Subtraídos' : 'Subtracted')} {amount} {unit} {isEs ? 'a partir de' : isPt ? 'a partir de' : 'from'} {year}-{String(month).padStart(2, '0')}-{String(day).padStart(2, '0')}.
             </div>
           </div>

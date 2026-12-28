@@ -1,0 +1,5 @@
+User-Agent: *
+Allow: /
+
+Host: https://yearsdays.com
+Sitemap: https://yearsdays.com/sitemap.xml

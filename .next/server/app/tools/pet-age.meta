@@ -1,0 +1,39 @@
+{
+  "headers": {
+    "x-nextjs-stale-time": "300",
+    "x-nextjs-prerender": "1",
+    "x-next-cache-tags": "_N_T_/layout,_N_T_/tools/layout,_N_T_/tools/[tool]/layout,_N_T_/tools/[tool]/page,_N_T_/tools/pet-age"
+  },
+  "segmentPaths": [
+    "/_tree",
+    "/_index",
+    "/tools/$d$tool/__PAGE__"
+  ],
+  "prefetchHints": {
+    "hints": 0,
+    "slots": {
+      "children": {
+        "hints": 64,
+        "slots": {
+          "children": {
+            "hints": 96,
+            "slots": {
+              "children": {
+                "hints": 160,
+                "slots": null
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "routeCache": {
+    "key": "/route-cache/APP_PAGE/eefe983b6e43975153c56f36700d8443848d93c7576318aa46f67a1a9014e240/$/tools/pet-age",
+    "owner": {
+      "kind": "APP_PAGE",
+      "sourceRoute": "/tools/[tool]/page"
+    },
+    "isFallback": false
+  }
+}

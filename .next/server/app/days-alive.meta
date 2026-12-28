@@ -1,0 +1,34 @@
+{
+  "headers": {
+    "x-nextjs-stale-time": "300",
+    "x-nextjs-prerender": "1",
+    "x-next-cache-tags": "_N_T_/layout,_N_T_/days-alive/layout,_N_T_/days-alive/page,_N_T_/days-alive"
+  },
+  "segmentPaths": [
+    "/_tree",
+    "/_index",
+    "/days-alive/__PAGE__"
+  ],
+  "prefetchHints": {
+    "hints": 0,
+    "slots": {
+      "children": {
+        "hints": 64,
+        "slots": {
+          "children": {
+            "hints": 160,
+            "slots": null
+          }
+        }
+      }
+    }
+  },
+  "routeCache": {
+    "key": "/route-cache/APP_PAGE/1f5d728195173c2fd33c9b3783ef989b05767c6423b3aa364fdb8234658b1265/$/days-alive",
+    "owner": {
+      "kind": "APP_PAGE",
+      "sourceRoute": "/days-alive/page"
+    },
+    "isFallback": false
+  }
+}

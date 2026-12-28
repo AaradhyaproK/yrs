@@ -1,0 +1,353 @@
+{
+  "version": 3,
+  "pages404": true,
+  "appType": "app",
+  "caseSensitive": false,
+  "basePath": "",
+  "redirects": [
+    {
+      "source": "/:file((?!\\.well-known(?:/.*)?)(?:[^/]+/)*[^/]+\\.\\w+)/",
+      "destination": "/:file",
+      "internal": true,
+      "priority": true,
+      "missing": [
+        {
+          "type": "header",
+          "key": "x-nextjs-data"
+        }
+      ],
+      "statusCode": 308,
+      "regex": "^(?:/((?!\\.well-known(?:/.*)?)(?:[^/]+/)*[^/]+\\.\\w+))/$"
+    },
+    {
+      "source": "/:notfile((?!\\.well-known(?:/.*)?)(?:[^/]+/)*[^/\\.]+)",
+      "destination": "/:notfile/",
+      "internal": true,
+      "priority": true,
+      "statusCode": 308,
+      "regex": "^(?:/((?!\\.well-known(?:/.*)?)(?:[^/]+/)*[^/\\.]+))$"
+    },
+    {
+      "source": "/tools/days-alive",
+      "destination": "/days-alive/",
+      "statusCode": 308,
+      "regex": "^(?!/_next)/tools/days-alive(?:/)?$"
+    },
+    {
+      "source": "/tools/days-alive/",
+      "destination": "/days-alive/",
+      "statusCode": 308,
+      "regex": "^(?!/_next)/tools/days-alive/(?:/)?$"
+    },
+    {
+      "source": "/es/tools/days-alive",
+      "destination": "/es/dias-de-vida/",
+      "statusCode": 308,
+      "regex": "^(?!/_next)/es/tools/days-alive(?:/)?$"
+    },
+    {
+      "source": "/es/tools/days-alive/",
+      "destination": "/es/dias-de-vida/",
+      "statusCode": 308,
+      "regex": "^(?!/_next)/es/tools/days-alive/(?:/)?$"
+    },
+    {
+      "source": "/pt/tools/days-alive",
+      "destination": "/pt/dias-de-vida/",
+      "statusCode": 308,
+      "regex": "^(?!/_next)/pt/tools/days-alive(?:/)?$"
+    },
+    {
+      "source": "/pt/tools/days-alive/",
+      "destination": "/pt/dias-de-vida/",
+      "statusCode": 308,
+      "regex": "^(?!/_next)/pt/tools/days-alive/(?:/)?$"
+    },
+    {
+      "source": "/tools/age-on-a-date",
+      "destination": "/age-on-a-date/",
+      "statusCode": 308,
+      "regex": "^(?!/_next)/tools/age-on-a-date(?:/)?$"
+    },
+    {
+      "source": "/tools/age-on-a-date/",
+      "destination": "/age-on-a-date/",
+      "statusCode": 308,
+      "regex": "^(?!/_next)/tools/age-on-a-date/(?:/)?$"
+    },
+    {
+      "source": "/es/tools/age-on-a-date",
+      "destination": "/es/edad-en-una-fecha/",
+      "statusCode": 308,
+      "regex": "^(?!/_next)/es/tools/age-on-a-date(?:/)?$"
+    },
+    {
+      "source": "/es/tools/age-on-a-date/",
+      "destination": "/es/edad-en-una-fecha/",
+      "statusCode": 308,
+      "regex": "^(?!/_next)/es/tools/age-on-a-date/(?:/)?$"
+    },
+    {
+      "source": "/pt/tools/age-on-a-date",
+      "destination": "/pt/idade-em-uma-data/",
+      "statusCode": 308,
+      "regex": "^(?!/_next)/pt/tools/age-on-a-date(?:/)?$"
+    },
+    {
+      "source": "/pt/tools/age-on-a-date/",
+      "destination": "/pt/idade-em-uma-data/",
+      "statusCode": 308,
+      "regex": "^(?!/_next)/pt/tools/age-on-a-date/(?:/)?$"
+    },
+    {
+      "source": "/es/days-alive/",
+      "destination": "/es/dias-de-vida/",
+      "statusCode": 308,
+      "regex": "^(?!/_next)/es/days-alive/(?:/)?$"
+    },
+    {
+      "source": "/pt/days-alive/",
+      "destination": "/pt/dias-de-vida/",
+      "statusCode": 308,
+      "regex": "^(?!/_next)/pt/days-alive/(?:/)?$"
+    },
+    {
+      "source": "/es/age-on-a-date/",
+      "destination": "/es/edad-en-una-fecha/",
+      "statusCode": 308,
+      "regex": "^(?!/_next)/es/age-on-a-date/(?:/)?$"
+    },
+    {
+      "source": "/pt/age-on-a-date/",
+      "destination": "/pt/idade-em-uma-data/",
+      "statusCode": 308,
+      "regex": "^(?!/_next)/pt/age-on-a-date/(?:/)?$"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "SAMEORIGIN"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "Strict-Transport-Security",
+          "value": "max-age=31536000; includeSubDomains; preload"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+        }
+      ],
+      "regex": "^(?:/(.*))(?:/)?$"
+    }
+  ],
+  "onMatchHeaders": [],
+  "rewrites": {
+    "beforeFiles": [],
+    "afterFiles": [],
+    "fallback": []
+  },
+  "dynamicRoutes": [
+    {
+      "page": "/blog/[slug]",
+      "regex": "^/blog/([^/]+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPslug": "nxtPslug"
+      },
+      "namedRegex": "^/blog/(?<nxtPslug>[^/]+?)(?:/)?$"
+    },
+    {
+      "page": "/tools/[tool]",
+      "regex": "^/tools/([^/]+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPtool": "nxtPtool"
+      },
+      "namedRegex": "^/tools/(?<nxtPtool>[^/]+?)(?:/)?$"
+    },
+    {
+      "page": "/[lang]",
+      "regex": "^/([^/]+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPlang": "nxtPlang"
+      },
+      "namedRegex": "^/(?<nxtPlang>[^/]+?)(?:/)?$"
+    },
+    {
+      "page": "/[lang]/tools",
+      "regex": "^/([^/]+?)/tools(?:/)?$",
+      "routeKeys": {
+        "nxtPlang": "nxtPlang"
+      },
+      "namedRegex": "^/(?<nxtPlang>[^/]+?)/tools(?:/)?$"
+    },
+    {
+      "page": "/[lang]/tools/[tool]",
+      "regex": "^/([^/]+?)/tools/([^/]+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPlang": "nxtPlang",
+        "nxtPtool": "nxtPtool"
+      },
+      "namedRegex": "^/(?<nxtPlang>[^/]+?)/tools/(?<nxtPtool>[^/]+?)(?:/)?$"
+    },
+    {
+      "page": "/[lang]/[info]",
+      "regex": "^/([^/]+?)/([^/]+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPlang": "nxtPlang",
+        "nxtPinfo": "nxtPinfo"
+      },
+      "namedRegex": "^/(?<nxtPlang>[^/]+?)/(?<nxtPinfo>[^/]+?)(?:/)?$"
+    }
+  ],
+  "staticRoutes": [
+    {
+      "page": "/",
+      "regex": "^/(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/(?:/)?$"
+    },
+    {
+      "page": "/_global-error",
+      "regex": "^/_global\\-error(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/_global\\-error(?:/)?$"
+    },
+    {
+      "page": "/_not-found",
+      "regex": "^/_not\\-found(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/_not\\-found(?:/)?$"
+    },
+    {
+      "page": "/about",
+      "regex": "^/about(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/about(?:/)?$"
+    },
+    {
+      "page": "/age-on-a-date",
+      "regex": "^/age\\-on\\-a\\-date(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/age\\-on\\-a\\-date(?:/)?$"
+    },
+    {
+      "page": "/blog",
+      "regex": "^/blog(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/blog(?:/)?$"
+    },
+    {
+      "page": "/contact",
+      "regex": "^/contact(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/contact(?:/)?$"
+    },
+    {
+      "page": "/cookies",
+      "regex": "^/cookies(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/cookies(?:/)?$"
+    },
+    {
+      "page": "/days-alive",
+      "regex": "^/days\\-alive(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/days\\-alive(?:/)?$"
+    },
+    {
+      "page": "/es/dias-de-vida",
+      "regex": "^/es/dias\\-de\\-vida(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/es/dias\\-de\\-vida(?:/)?$"
+    },
+    {
+      "page": "/es/edad-en-una-fecha",
+      "regex": "^/es/edad\\-en\\-una\\-fecha(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/es/edad\\-en\\-una\\-fecha(?:/)?$"
+    },
+    {
+      "page": "/methodology",
+      "regex": "^/methodology(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/methodology(?:/)?$"
+    },
+    {
+      "page": "/privacy",
+      "regex": "^/privacy(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/privacy(?:/)?$"
+    },
+    {
+      "page": "/pt/dias-de-vida",
+      "regex": "^/pt/dias\\-de\\-vida(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/pt/dias\\-de\\-vida(?:/)?$"
+    },
+    {
+      "page": "/pt/idade-em-uma-data",
+      "regex": "^/pt/idade\\-em\\-uma\\-data(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/pt/idade\\-em\\-uma\\-data(?:/)?$"
+    },
+    {
+      "page": "/robots.txt",
+      "regex": "^/robots\\.txt(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/robots\\.txt(?:/)?$"
+    },
+    {
+      "page": "/sitemap.xml",
+      "regex": "^/sitemap\\.xml(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/sitemap\\.xml(?:/)?$"
+    },
+    {
+      "page": "/terms",
+      "regex": "^/terms(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/terms(?:/)?$"
+    },
+    {
+      "page": "/tools",
+      "regex": "^/tools(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/tools(?:/)?$"
+    },
+    {
+      "page": "/updates",
+      "regex": "^/updates(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/updates(?:/)?$"
+    }
+  ],
+  "dataRoutes": [],
+  "rsc": {
+    "header": "rsc",
+    "varyHeader": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch",
+    "prefetchHeader": "next-router-prefetch",
+    "didPostponeHeader": "x-nextjs-postponed",
+    "contentTypeHeader": "text/x-component",
+    "suffix": ".rsc",
+    "prefetchSegmentHeader": "next-router-segment-prefetch",
+    "prefetchSegmentSuffix": ".segment.rsc",
+    "prefetchSegmentDirSuffix": ".segments",
+    "clientParamParsing": false,
+    "dynamicRSCPrerender": false
+  },
+  "rewriteHeaders": {
+    "pathHeader": "x-nextjs-rewritten-path",
+    "queryHeader": "x-nextjs-rewritten-query"
+  }
+}

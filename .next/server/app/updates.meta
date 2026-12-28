@@ -1,0 +1,34 @@
+{
+  "headers": {
+    "x-nextjs-stale-time": "300",
+    "x-nextjs-prerender": "1",
+    "x-next-cache-tags": "_N_T_/layout,_N_T_/updates/layout,_N_T_/updates/page,_N_T_/updates"
+  },
+  "segmentPaths": [
+    "/_tree",
+    "/_index",
+    "/updates/__PAGE__"
+  ],
+  "prefetchHints": {
+    "hints": 0,
+    "slots": {
+      "children": {
+        "hints": 64,
+        "slots": {
+          "children": {
+            "hints": 160,
+            "slots": null
+          }
+        }
+      }
+    }
+  },
+  "routeCache": {
+    "key": "/route-cache/APP_PAGE/05040b0e7b268da041bbad5189a1d11dbbb96332b8bfe2a9746bfb02707ef273/$/updates",
+    "owner": {
+      "kind": "APP_PAGE",
+      "sourceRoute": "/updates/page"
+    },
+    "isFallback": false
+  }
+}

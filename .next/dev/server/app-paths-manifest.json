@@ -1,0 +1,5 @@
+{
+  "/age-on-a-date/page": "app/age-on-a-date/page.js",
+  "/page": "app/page.js",
+  "/tools/page": "app/tools/page.js"
+}

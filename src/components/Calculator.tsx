@@ -1,4 +1,6 @@
-import { useState, useEffect } from 'preact/hooks';
+'use client';
+
+import { useState, useEffect } from 'react';
 import {
   calculateAge,
   getTotals,
@@ -288,18 +290,18 @@ export default function Calculator({ lang, initialMode = 'today' }: CalculatorPr
   };
 
   return (
-    <div class="w-full space-y-6">
+    <div className="w-full space-y-6">
       {/* Mode Selector Tabs (Precision Segmented Switch) */}
       <div
         role="tablist"
         aria-label="Calculator Modes"
-        class="grid grid-cols-3 p-1 bg-[#010102] [html.light_&]:bg-[#edf1f5] border border-[#23252a] [html.light_&]:border-[#dbe0e8] rounded-[10px] sm:rounded-full gap-1 text-[11px] sm:text-xs font-medium max-w-lg mx-auto shadow-sm"
+        className="grid grid-cols-3 p-1 bg-[#010102] [html.light_&]:bg-[#edf1f5] border border-[#23252a] [html.light_&]:border-[#dbe0e8] rounded-[10px] sm:rounded-full gap-1 text-[11px] sm:text-xs font-medium max-w-lg mx-auto shadow-sm"
       >
         <button
           role="tab"
           aria-selected={mode === 'today'}
           onClick={() => setMode('today')}
-          class={`py-2 px-1 sm:px-3 rounded-[7px] sm:rounded-full transition-all text-center flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5e6ad2] ${
+          className={`py-2 px-1 sm:px-3 rounded-[7px] sm:rounded-full transition-all text-center flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5e6ad2] ${
             mode === 'today'
               ? 'bg-[#141516] [html.light_&]:bg-[#ffffff] text-[#f7f8f8] [html.light_&]:text-[#0f1011] border border-[#23252a] [html.light_&]:border-[#dbe0e8] shadow-sm font-semibold'
               : 'text-[#8a8f98] [html.light_&]:text-[#6b7280] hover:text-[#f7f8f8] [html.light_&]:hover:text-[#0f1011]'
@@ -311,72 +313,72 @@ export default function Calculator({ lang, initialMode = 'today' }: CalculatorPr
           role="tab"
           aria-selected={mode === 'on-date'}
           onClick={() => setMode('on-date')}
-          class={`py-2 px-1 sm:px-3 rounded-[7px] sm:rounded-full transition-all text-center flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5e6ad2] ${
+          className={`py-2 px-1 sm:px-3 rounded-[7px] sm:rounded-full transition-all text-center flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5e6ad2] ${
             mode === 'on-date'
               ? 'bg-[#141516] [html.light_&]:bg-[#ffffff] text-[#f7f8f8] [html.light_&]:text-[#0f1011] border border-[#23252a] [html.light_&]:border-[#dbe0e8] shadow-sm font-semibold'
               : 'text-[#8a8f98] [html.light_&]:text-[#6b7280] hover:text-[#f7f8f8] [html.light_&]:hover:text-[#0f1011]'
           }`}
         >
-          <span class="sm:hidden">{lang === 'es' ? 'En Fecha' : lang === 'pt' ? 'Em Data' : 'Specific Date'}</span>
-          <span class="hidden sm:inline">{t.modes.ageOnDate}</span>
+          <span className="sm:hidden">{lang === 'es' ? 'En Fecha' : lang === 'pt' ? 'Em Data' : 'Specific Date'}</span>
+          <span className="hidden sm:inline">{t.modes.ageOnDate}</span>
         </button>
         <button
           role="tab"
           aria-selected={mode === 'compare'}
           onClick={() => setMode('compare')}
-          class={`py-2 px-1 sm:px-3 rounded-[7px] sm:rounded-full transition-all text-center flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5e6ad2] ${
+          className={`py-2 px-1 sm:px-3 rounded-[7px] sm:rounded-full transition-all text-center flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5e6ad2] ${
             mode === 'compare'
               ? 'bg-[#141516] [html.light_&]:bg-[#ffffff] text-[#f7f8f8] [html.light_&]:text-[#0f1011] border border-[#23252a] [html.light_&]:border-[#dbe0e8] shadow-sm font-semibold'
               : 'text-[#8a8f98] [html.light_&]:text-[#6b7280] hover:text-[#f7f8f8] [html.light_&]:hover:text-[#0f1011]'
           }`}
         >
-          <span class="sm:hidden">{lang === 'es' ? 'Comparar' : lang === 'pt' ? 'Comparar' : 'Compare'}</span>
-          <span class="hidden sm:inline">{t.modes.compareTwo}</span>
+          <span className="sm:hidden">{lang === 'es' ? 'Comparar' : lang === 'pt' ? 'Comparar' : 'Compare'}</span>
+          <span className="hidden sm:inline">{t.modes.compareTwo}</span>
         </button>
       </div>
 
       {/* Input Card Container (Surface-1 Charcoal Panel) */}
-      <div class="bg-[#0f1011] border border-[#23252a] rounded-[12px] p-6 shadow-sm">
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div className="bg-[#0f1011] border border-[#23252a] rounded-[12px] p-6 shadow-sm">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {/* Birth Date (Person 1) */}
           <div>
-            <label class="block text-xs uppercase font-medium text-[#8a8f98] tracking-wider mb-2">
+            <label className="block text-xs uppercase font-medium text-[#8a8f98] tracking-wider mb-2">
               {mode === 'compare' ? t.labels.person1 : t.labels.birthDate}
             </label>
-            <div class="flex items-center gap-2">
-              <div class="flex-1">
-                <span class="block text-[11px] font-mono text-[#62666d] uppercase mb-1">{t.labels.day}</span>
+            <div className="flex items-center gap-2">
+              <div className="flex-1">
+                <span className="block text-[11px] font-mono text-[#62666d] uppercase mb-1">{t.labels.day}</span>
                 <input
                   type="number"
                   min="1"
                   max="31"
                   value={p1Day}
-                  onInput={(e) => setP1Day((e.target as HTMLInputElement).value)}
-                  class="w-full px-3 py-2 text-center rounded-[8px] border border-[#23252a] bg-[#010102] text-[#f7f8f8] font-mono text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5e6ad2]"
+                  onChange={(e) => setP1Day((e.target as HTMLInputElement).value)}
+                  className="w-full px-3 py-2 text-center rounded-[8px] border border-[#23252a] bg-[#010102] text-[#f7f8f8] font-mono text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5e6ad2]"
                   aria-label={`${t.labels.day} of birth`}
                 />
               </div>
-              <div class="flex-1">
-                <span class="block text-[11px] font-mono text-[#62666d] uppercase mb-1">{t.labels.month}</span>
+              <div className="flex-1">
+                <span className="block text-[11px] font-mono text-[#62666d] uppercase mb-1">{t.labels.month}</span>
                 <input
                   type="number"
                   min="1"
                   max="12"
                   value={p1Month}
-                  onInput={(e) => setP1Month((e.target as HTMLInputElement).value)}
-                  class="w-full px-3 py-2 text-center rounded-[8px] border border-[#23252a] bg-[#010102] text-[#f7f8f8] font-mono text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5e6ad2]"
+                  onChange={(e) => setP1Month((e.target as HTMLInputElement).value)}
+                  className="w-full px-3 py-2 text-center rounded-[8px] border border-[#23252a] bg-[#010102] text-[#f7f8f8] font-mono text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5e6ad2]"
                   aria-label={`${t.labels.month} of birth`}
                 />
               </div>
-              <div class="flex-1.5">
-                <span class="block text-[11px] font-mono text-[#62666d] uppercase mb-1">{t.labels.year}</span>
+              <div className="flex-1.5">
+                <span className="block text-[11px] font-mono text-[#62666d] uppercase mb-1">{t.labels.year}</span>
                 <input
                   type="number"
                   min="1900"
                   max="2100"
                   value={p1Year}
-                  onInput={(e) => setP1Year((e.target as HTMLInputElement).value)}
-                  class="w-full px-3 py-2 text-center rounded-[8px] border border-[#23252a] bg-[#010102] text-[#f7f8f8] font-mono text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5e6ad2]"
+                  onChange={(e) => setP1Year((e.target as HTMLInputElement).value)}
+                  className="w-full px-3 py-2 text-center rounded-[8px] border border-[#23252a] bg-[#010102] text-[#f7f8f8] font-mono text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5e6ad2]"
                   aria-label={`${t.labels.year} of birth`}
                 />
               </div>
@@ -386,43 +388,43 @@ export default function Calculator({ lang, initialMode = 'today' }: CalculatorPr
           {/* Target Date (Mode B) or Person 2 (Mode C) */}
           {mode === 'on-date' && (
             <div>
-              <label class="block text-xs uppercase font-medium text-[#8a8f98] tracking-wider mb-2">
+              <label className="block text-xs uppercase font-medium text-[#8a8f98] tracking-wider mb-2">
                 {t.labels.targetDate}
               </label>
-              <div class="flex items-center gap-2">
-                <div class="flex-1">
-                  <span class="block text-[11px] font-mono text-[#62666d] uppercase mb-1">{t.labels.day}</span>
+              <div className="flex items-center gap-2">
+                <div className="flex-1">
+                  <span className="block text-[11px] font-mono text-[#62666d] uppercase mb-1">{t.labels.day}</span>
                   <input
                     type="number"
                     min="1"
                     max="31"
                     value={targetDay}
-                    onInput={(e) => setTargetDay((e.target as HTMLInputElement).value)}
-                    class="w-full px-3 py-2 text-center rounded-[8px] border border-[#23252a] bg-[#010102] text-[#f7f8f8] font-mono text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5e6ad2]"
+                    onChange={(e) => setTargetDay((e.target as HTMLInputElement).value)}
+                    className="w-full px-3 py-2 text-center rounded-[8px] border border-[#23252a] bg-[#010102] text-[#f7f8f8] font-mono text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5e6ad2]"
                     aria-label={`${t.labels.day} of target date`}
                   />
                 </div>
-                <div class="flex-1">
-                  <span class="block text-[11px] font-mono text-[#62666d] uppercase mb-1">{t.labels.month}</span>
+                <div className="flex-1">
+                  <span className="block text-[11px] font-mono text-[#62666d] uppercase mb-1">{t.labels.month}</span>
                   <input
                     type="number"
                     min="1"
                     max="12"
                     value={targetMonth}
-                    onInput={(e) => setTargetMonth((e.target as HTMLInputElement).value)}
-                    class="w-full px-3 py-2 text-center rounded-[8px] border border-[#23252a] bg-[#010102] text-[#f7f8f8] font-mono text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5e6ad2]"
+                    onChange={(e) => setTargetMonth((e.target as HTMLInputElement).value)}
+                    className="w-full px-3 py-2 text-center rounded-[8px] border border-[#23252a] bg-[#010102] text-[#f7f8f8] font-mono text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5e6ad2]"
                     aria-label={`${t.labels.month} of target date`}
                   />
                 </div>
-                <div class="flex-1.5">
-                  <span class="block text-[11px] font-mono text-[#62666d] uppercase mb-1">{t.labels.year}</span>
+                <div className="flex-1.5">
+                  <span className="block text-[11px] font-mono text-[#62666d] uppercase mb-1">{t.labels.year}</span>
                   <input
                     type="number"
                     min="1900"
                     max="2100"
                     value={targetYear}
-                    onInput={(e) => setTargetYear((e.target as HTMLInputElement).value)}
-                    class="w-full px-3 py-2 text-center rounded-[8px] border border-[#23252a] bg-[#010102] text-[#f7f8f8] font-mono text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5e6ad2]"
+                    onChange={(e) => setTargetYear((e.target as HTMLInputElement).value)}
+                    className="w-full px-3 py-2 text-center rounded-[8px] border border-[#23252a] bg-[#010102] text-[#f7f8f8] font-mono text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5e6ad2]"
                     aria-label={`${t.labels.year} of target date`}
                   />
                 </div>
@@ -432,43 +434,43 @@ export default function Calculator({ lang, initialMode = 'today' }: CalculatorPr
 
           {mode === 'compare' && (
             <div>
-              <label class="block text-xs uppercase font-medium text-[#8a8f98] tracking-wider mb-2">
+              <label className="block text-xs uppercase font-medium text-[#8a8f98] tracking-wider mb-2">
                 {t.labels.person2}
               </label>
-              <div class="flex items-center gap-2">
-                <div class="flex-1">
-                  <span class="block text-[11px] font-mono text-[#62666d] uppercase mb-1">{t.labels.day}</span>
+              <div className="flex items-center gap-2">
+                <div className="flex-1">
+                  <span className="block text-[11px] font-mono text-[#62666d] uppercase mb-1">{t.labels.day}</span>
                   <input
                     type="number"
                     min="1"
                     max="31"
                     value={p2Day}
-                    onInput={(e) => setP2Day((e.target as HTMLInputElement).value)}
-                    class="w-full px-3 py-2 text-center rounded-[8px] border border-[#23252a] bg-[#010102] text-[#f7f8f8] font-mono text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5e6ad2]"
+                    onChange={(e) => setP2Day((e.target as HTMLInputElement).value)}
+                    className="w-full px-3 py-2 text-center rounded-[8px] border border-[#23252a] bg-[#010102] text-[#f7f8f8] font-mono text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5e6ad2]"
                     aria-label={`${t.labels.day} of second person`}
                   />
                 </div>
-                <div class="flex-1">
-                  <span class="block text-[11px] font-mono text-[#62666d] uppercase mb-1">{t.labels.month}</span>
+                <div className="flex-1">
+                  <span className="block text-[11px] font-mono text-[#62666d] uppercase mb-1">{t.labels.month}</span>
                   <input
                     type="number"
                     min="1"
                     max="12"
                     value={p2Month}
-                    onInput={(e) => setP2Month((e.target as HTMLInputElement).value)}
-                    class="w-full px-3 py-2 text-center rounded-[8px] border border-[#23252a] bg-[#010102] text-[#f7f8f8] font-mono text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5e6ad2]"
+                    onChange={(e) => setP2Month((e.target as HTMLInputElement).value)}
+                    className="w-full px-3 py-2 text-center rounded-[8px] border border-[#23252a] bg-[#010102] text-[#f7f8f8] font-mono text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5e6ad2]"
                     aria-label={`${t.labels.month} of second person`}
                   />
                 </div>
-                <div class="flex-1.5">
-                  <span class="block text-[11px] font-mono text-[#62666d] uppercase mb-1">{t.labels.year}</span>
+                <div className="flex-1.5">
+                  <span className="block text-[11px] font-mono text-[#62666d] uppercase mb-1">{t.labels.year}</span>
                   <input
                     type="number"
                     min="1900"
                     max="2100"
                     value={p2Year}
-                    onInput={(e) => setP2Year((e.target as HTMLInputElement).value)}
-                    class="w-full px-3 py-2 text-center rounded-[8px] border border-[#23252a] bg-[#010102] text-[#f7f8f8] font-mono text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5e6ad2]"
+                    onChange={(e) => setP2Year((e.target as HTMLInputElement).value)}
+                    className="w-full px-3 py-2 text-center rounded-[8px] border border-[#23252a] bg-[#010102] text-[#f7f8f8] font-mono text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5e6ad2]"
                     aria-label={`${t.labels.year} of second person`}
                   />
                 </div>
@@ -482,9 +484,9 @@ export default function Calculator({ lang, initialMode = 'today' }: CalculatorPr
           <div
             role="alert"
             aria-live="polite"
-            class="mt-4 p-3 bg-[#191a1b] border border-red-900/60 rounded-[8px] text-xs text-red-400 flex items-center gap-2 font-mono"
+            className="mt-4 p-3 bg-[#191a1b] border border-red-900/60 rounded-[8px] text-xs text-red-400 flex items-center gap-2 font-mono"
           >
-            <svg class="w-4 h-4 shrink-0 text-red-400" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+            <svg className="w-4 h-4 shrink-0 text-red-400" fill="none" stroke="currentColor" strokeWidth="1.75" viewBox="0 0 24 24">
               <circle cx="12" cy="12" r="10" />
               <line x1="12" y1="8" x2="12" y2="12" />
               <line x1="12" y1="16" x2="12.01" y2="16" />
@@ -496,25 +498,25 @@ export default function Calculator({ lang, initialMode = 'today' }: CalculatorPr
 
       {/* Result Hero Section (Mode A & B) */}
       {ageResult && (
-        <div class="bg-[#0f1011] border border-[#23252a] rounded-[12px] p-6 sm:p-8 text-[#f7f8f8] shadow-sm space-y-6">
-          <div class="flex items-center justify-between">
-            <div class="flex items-center gap-2">
-              <span class="w-2 h-2 rounded-full bg-[#5e6ad2]"></span>
-              <span class="text-xs uppercase tracking-wider font-mono text-[#8a8f98]">
+        <div className="bg-[#0f1011] border border-[#23252a] rounded-[12px] p-6 sm:p-8 text-[#f7f8f8] shadow-sm space-y-6">
+          <div className="flex items-center justify-between">
+            <div className="flex items-center gap-2">
+              <span className="w-2 h-2 rounded-full bg-[#5e6ad2]"></span>
+              <span className="text-xs uppercase tracking-wider font-mono text-[#8a8f98]">
                 {t.results.ageTitle}
               </span>
             </div>
-            <div class="flex items-center gap-2">
+            <div className="flex items-center gap-2">
               <button
                 onClick={handleCopyText}
-                class="px-3 py-1.5 text-xs font-medium rounded-[8px] bg-[#141516] hover:bg-[#18191a] text-[#d0d6e0] hover:text-[#f7f8f8] border border-[#23252a] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5e6ad2]"
+                className="px-3 py-1.5 text-xs font-medium rounded-[8px] bg-[#141516] hover:bg-[#18191a] text-[#d0d6e0] hover:text-[#f7f8f8] border border-[#23252a] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5e6ad2]"
                 aria-label={t.share.copyText}
               >
                 {copied ? t.share.copied : t.share.copyText}
               </button>
               <button
                 onClick={handleDownloadImage}
-                class="px-3 py-1.5 text-xs font-medium rounded-[8px] bg-[#5e6ad2] hover:bg-[#828fff] text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5e6ad2]"
+                className="px-3 py-1.5 text-xs font-medium rounded-[8px] bg-[#5e6ad2] hover:bg-[#828fff] text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5e6ad2]"
                 aria-label={t.share.downloadImage}
               >
                 {t.share.downloadImage}
@@ -522,28 +524,28 @@ export default function Calculator({ lang, initialMode = 'today' }: CalculatorPr
             </div>
           </div>
 
-          <div class="grid grid-cols-3 gap-3 text-center py-2">
-            <div class="bg-[#141516] border border-[#23252a] rounded-[8px] p-4">
-              <div data-testid="hero-years" class="text-3xl sm:text-5xl font-mono font-semibold tracking-tight text-[#f7f8f8]">
+          <div className="grid grid-cols-3 gap-3 text-center py-2">
+            <div className="bg-[#141516] border border-[#23252a] rounded-[8px] p-4">
+              <div data-testid="hero-years" className="text-3xl sm:text-5xl font-mono font-semibold tracking-tight text-[#f7f8f8]">
                 {ageResult.years}
               </div>
-              <div class="text-[11px] font-mono text-[#8a8f98] mt-1.5 uppercase">
+              <div className="text-[11px] font-mono text-[#8a8f98] mt-1.5 uppercase">
                 {t.results.years}
               </div>
             </div>
-            <div class="bg-[#141516] border border-[#23252a] rounded-[8px] p-4">
-              <div class="text-3xl sm:text-5xl font-mono font-semibold tracking-tight text-[#f7f8f8]">
+            <div className="bg-[#141516] border border-[#23252a] rounded-[8px] p-4">
+              <div className="text-3xl sm:text-5xl font-mono font-semibold tracking-tight text-[#f7f8f8]">
                 {ageResult.months}
               </div>
-              <div class="text-[11px] font-mono text-[#8a8f98] mt-1.5 uppercase">
+              <div className="text-[11px] font-mono text-[#8a8f98] mt-1.5 uppercase">
                 {t.results.months}
               </div>
             </div>
-            <div class="bg-[#141516] border border-[#23252a] rounded-[8px] p-4">
-              <div class="text-3xl sm:text-5xl font-mono font-semibold tracking-tight text-[#f7f8f8]">
+            <div className="bg-[#141516] border border-[#23252a] rounded-[8px] p-4">
+              <div className="text-3xl sm:text-5xl font-mono font-semibold tracking-tight text-[#f7f8f8]">
                 {ageResult.days}
               </div>
-              <div class="text-[11px] font-mono text-[#8a8f98] mt-1.5 uppercase">
+              <div className="text-[11px] font-mono text-[#8a8f98] mt-1.5 uppercase">
                 {t.results.days}
               </div>
             </div>
@@ -551,15 +553,15 @@ export default function Calculator({ lang, initialMode = 'today' }: CalculatorPr
 
           {/* Next Birthday Live Countdown Badge */}
           {nextBday && mode === 'today' && (
-            <div class="pt-4 border-t border-[#18191a] flex flex-wrap items-center justify-between gap-2 text-xs text-[#8a8f98]">
-              <div class="flex items-center gap-2">
-                <span class="w-1.5 h-1.5 rounded-full bg-[#27a644]"></span>
-                <span class="font-medium text-[#d0d6e0]">{t.nextBirthday.title}:</span>
+            <div className="pt-4 border-t border-[#18191a] flex flex-wrap items-center justify-between gap-2 text-xs text-[#8a8f98]">
+              <div className="flex items-center gap-2">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#27a644]"></span>
+                <span className="font-medium text-[#d0d6e0]">{t.nextBirthday.title}:</span>
               </div>
               {nextBday.isToday ? (
-                <span class="font-semibold text-[#f7f8f8]">{t.nextBirthday.todayIsBirthday}</span>
+                <span className="font-semibold text-[#f7f8f8]">{t.nextBirthday.todayIsBirthday}</span>
               ) : (
-                <div class="flex items-center gap-2 font-mono font-medium text-[#f7f8f8]">
+                <div className="flex items-center gap-2 font-mono font-medium text-[#f7f8f8]">
                   <span>{nextBday.daysRemaining} {t.nextBirthday.days}</span>
                   <span>{nextBday.hoursRemaining} {t.nextBirthday.hours}</span>
                   <span>{nextBday.minutesRemaining} {t.nextBirthday.minutes}</span>
@@ -573,24 +575,24 @@ export default function Calculator({ lang, initialMode = 'today' }: CalculatorPr
 
       {/* Result Hero Section (Mode C: Compare) */}
       {compareResult && (
-        <div class="bg-[#0f1011] border border-[#23252a] rounded-[12px] p-6 sm:p-8 text-[#f7f8f8] shadow-sm space-y-4">
-          <span class="text-xs uppercase tracking-wider font-mono text-[#5e6ad2] font-semibold">
+        <div className="bg-[#0f1011] border border-[#23252a] rounded-[12px] p-6 sm:p-8 text-[#f7f8f8] shadow-sm space-y-4">
+          <span className="text-xs uppercase tracking-wider font-mono text-[#5e6ad2] font-semibold">
             {t.compare.title}
           </span>
           {compareResult.olderPerson === 0 ? (
-            <div class="text-xl sm:text-2xl font-medium py-4 text-center text-[#f7f8f8]">
+            <div className="text-xl sm:text-2xl font-medium py-4 text-center text-[#f7f8f8]">
               {t.compare.sameAge}
             </div>
           ) : (
-            <div class="py-2 space-y-2">
-              <div class="text-xl sm:text-2xl font-medium text-[#d0d6e0]">
+            <div className="py-2 space-y-2">
+              <div className="text-xl sm:text-2xl font-medium text-[#d0d6e0]">
                 {compareResult.olderPerson === 1 ? t.labels.person1 : t.labels.person2}{' '}
-                <span class="text-[#8a8f98] font-normal">{t.compare.olderBy}</span>
+                <span className="text-[#8a8f98] font-normal">{t.compare.olderBy}</span>
               </div>
-              <div class="text-3xl sm:text-4xl font-mono font-semibold text-[#f7f8f8]">
+              <div className="text-3xl sm:text-4xl font-mono font-semibold text-[#f7f8f8]">
                 {compareResult.diff.years} {t.results.years}, {compareResult.diff.months} {t.results.months}, {compareResult.diff.days} {t.results.days}
               </div>
-              <div class="text-xs font-mono text-[#8a8f98]">
+              <div className="text-xs font-mono text-[#8a8f98]">
                 ({formatNumber(compareResult.totalDaysDiff, lang)} {t.totals.totalDays})
               </div>
             </div>
@@ -600,47 +602,47 @@ export default function Calculator({ lang, initialMode = 'today' }: CalculatorPr
 
       {/* Totals Grid (Mode A & B) */}
       {totals && (
-        <div class="space-y-3">
-          <h3 class="text-xs uppercase font-medium text-[#8a8f98] tracking-wider font-mono">
+        <div className="space-y-3">
+          <h3 className="text-xs uppercase font-medium text-[#8a8f98] tracking-wider font-mono">
             {t.totals.title}
           </h3>
-          <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
-            <div class="bg-[#0f1011] border border-[#23252a] rounded-[8px] p-4">
-              <div class="text-[11px] text-[#8a8f98] font-mono uppercase">{t.totals.totalDays}</div>
-              <div class="text-lg sm:text-xl font-semibold text-[#f7f8f8] font-mono mt-1">
+          <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
+            <div className="bg-[#0f1011] border border-[#23252a] rounded-[8px] p-4">
+              <div className="text-[11px] text-[#8a8f98] font-mono uppercase">{t.totals.totalDays}</div>
+              <div className="text-lg sm:text-xl font-semibold text-[#f7f8f8] font-mono mt-1">
                 {formatNumber(totals.days, lang)}
               </div>
             </div>
-            <div class="bg-[#0f1011] border border-[#23252a] rounded-[8px] p-4">
-              <div class="text-[11px] text-[#8a8f98] font-mono uppercase">{t.totals.totalWeeks}</div>
-              <div class="text-lg sm:text-xl font-semibold text-[#f7f8f8] font-mono mt-1">
+            <div className="bg-[#0f1011] border border-[#23252a] rounded-[8px] p-4">
+              <div className="text-[11px] text-[#8a8f98] font-mono uppercase">{t.totals.totalWeeks}</div>
+              <div className="text-lg sm:text-xl font-semibold text-[#f7f8f8] font-mono mt-1">
                 {formatNumber(totals.weeks, lang)}{' '}
-                <span class="text-xs text-[#8a8f98] font-normal">
+                <span className="text-xs text-[#8a8f98] font-normal">
                   (+{totals.remainingDays} {t.totals.remainingDays})
                 </span>
               </div>
             </div>
-            <div class="bg-[#0f1011] border border-[#23252a] rounded-[8px] p-4">
-              <div class="text-[11px] text-[#8a8f98] font-mono uppercase">{t.totals.totalMonths}</div>
-              <div class="text-lg sm:text-xl font-semibold text-[#f7f8f8] font-mono mt-1">
+            <div className="bg-[#0f1011] border border-[#23252a] rounded-[8px] p-4">
+              <div className="text-[11px] text-[#8a8f98] font-mono uppercase">{t.totals.totalMonths}</div>
+              <div className="text-lg sm:text-xl font-semibold text-[#f7f8f8] font-mono mt-1">
                 {formatNumber(totals.months, lang)}
               </div>
             </div>
-            <div class="bg-[#0f1011] border border-[#23252a] rounded-[8px] p-4">
-              <div class="text-[11px] text-[#8a8f98] font-mono uppercase">{t.totals.totalHours}</div>
-              <div class="text-lg sm:text-xl font-semibold text-[#f7f8f8] font-mono mt-1">
+            <div className="bg-[#0f1011] border border-[#23252a] rounded-[8px] p-4">
+              <div className="text-[11px] text-[#8a8f98] font-mono uppercase">{t.totals.totalHours}</div>
+              <div className="text-lg sm:text-xl font-semibold text-[#f7f8f8] font-mono mt-1">
                 {formatNumber(totals.hours, lang)}
               </div>
             </div>
-            <div class="bg-[#0f1011] border border-[#23252a] rounded-[8px] p-4">
-              <div class="text-[11px] text-[#8a8f98] font-mono uppercase">{t.totals.totalMinutes}</div>
-              <div class="text-lg sm:text-xl font-semibold text-[#f7f8f8] font-mono mt-1">
+            <div className="bg-[#0f1011] border border-[#23252a] rounded-[8px] p-4">
+              <div className="text-[11px] text-[#8a8f98] font-mono uppercase">{t.totals.totalMinutes}</div>
+              <div className="text-lg sm:text-xl font-semibold text-[#f7f8f8] font-mono mt-1">
                 {formatNumber(totals.minutes, lang)}
               </div>
             </div>
-            <div class="bg-[#0f1011] border border-[#23252a] rounded-[8px] p-4">
-              <div class="text-[11px] text-[#8a8f98] font-mono uppercase">{t.totals.totalSeconds}</div>
-              <div class="text-lg sm:text-xl font-semibold text-[#f7f8f8] font-mono mt-1">
+            <div className="bg-[#0f1011] border border-[#23252a] rounded-[8px] p-4">
+              <div className="text-[11px] text-[#8a8f98] font-mono uppercase">{t.totals.totalSeconds}</div>
+              <div className="text-lg sm:text-xl font-semibold text-[#f7f8f8] font-mono mt-1">
                 {formatNumber(totals.seconds, lang)}
               </div>
             </div>
@@ -650,40 +652,40 @@ export default function Calculator({ lang, initialMode = 'today' }: CalculatorPr
 
       {/* Astrology & Vital Estimates */}
       {(western || chinese || heartbeats) && (
-        <div class="bg-[#0f1011] border border-[#23252a] rounded-[12px] p-6 space-y-4">
-          <h3 class="text-xs uppercase font-medium text-[#8a8f98] tracking-wider font-mono">
+        <div className="bg-[#0f1011] border border-[#23252a] rounded-[12px] p-6 space-y-4">
+          <h3 className="text-xs uppercase font-medium text-[#8a8f98] tracking-wider font-mono">
             {t.funFacts.title}
           </h3>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
             {weekday && (
-              <div class="flex items-center justify-between p-3.5 bg-[#141516] border border-[#23252a] rounded-[8px]">
-                <span class="text-[#8a8f98]">{t.funFacts.weekdayBorn}</span>
-                <span class="font-medium text-[#f7f8f8]">{weekday.name}</span>
+              <div className="flex items-center justify-between p-3.5 bg-[#141516] border border-[#23252a] rounded-[8px]">
+                <span className="text-[#8a8f98]">{t.funFacts.weekdayBorn}</span>
+                <span className="font-medium text-[#f7f8f8]">{weekday.name}</span>
               </div>
             )}
             {western && (
-              <div class="flex items-center justify-between p-3.5 bg-[#141516] border border-[#23252a] rounded-[8px]">
-                <span class="text-[#8a8f98]">{t.funFacts.westernZodiac}</span>
-                <span class="font-medium text-[#f7f8f8]">
+              <div className="flex items-center justify-between p-3.5 bg-[#141516] border border-[#23252a] rounded-[8px]">
+                <span className="text-[#8a8f98]">{t.funFacts.westernZodiac}</span>
+                <span className="font-medium text-[#f7f8f8]">
                   {western.sign} ({western.element})
                 </span>
               </div>
             )}
             {chinese && (
-              <div class="flex items-center justify-between p-3.5 bg-[#141516] border border-[#23252a] rounded-[8px]">
-                <span class="text-[#8a8f98]">{t.funFacts.chineseZodiac}</span>
-                <span class="font-medium text-[#f7f8f8]">
+              <div className="flex items-center justify-between p-3.5 bg-[#141516] border border-[#23252a] rounded-[8px]">
+                <span className="text-[#8a8f98]">{t.funFacts.chineseZodiac}</span>
+                <span className="font-medium text-[#f7f8f8]">
                   {chinese.element} {chinese.animal}
                 </span>
               </div>
             )}
             {heartbeats && (
-              <div class="flex items-center justify-between p-3.5 bg-[#141516] border border-[#23252a] rounded-[8px]">
+              <div className="flex items-center justify-between p-3.5 bg-[#141516] border border-[#23252a] rounded-[8px]">
                 <div>
-                  <div class="text-[#8a8f98]">{t.funFacts.heartbeats}</div>
-                  <div class="text-[10px] text-[#62666d]">({t.funFacts.roughEstimate})</div>
+                  <div className="text-[#8a8f98]">{t.funFacts.heartbeats}</div>
+                  <div className="text-[10px] text-[#62666d]">({t.funFacts.roughEstimate})</div>
                 </div>
-                <span class="font-mono font-medium text-[#f7f8f8]">
+                <span className="font-mono font-medium text-[#f7f8f8]">
                   &asymp; {formatNumber(heartbeats.average, lang)}
                 </span>
               </div>
@@ -699,24 +701,24 @@ export default function Calculator({ lang, initialMode = 'today' }: CalculatorPr
 
       {/* Milestones List */}
       {milestones.length > 0 && mode === 'today' && (
-        <div class="bg-[#0f1011] border border-[#23252a] rounded-[12px] p-6 space-y-4 mb-8 sm:mb-12">
-          <h3 class="text-xs uppercase font-medium text-[#8a8f98] tracking-wider font-mono">
+        <div className="bg-[#0f1011] border border-[#23252a] rounded-[12px] p-6 space-y-4 mb-8 sm:mb-12">
+          <h3 className="text-xs uppercase font-medium text-[#8a8f98] tracking-wider font-mono">
             {t.milestones.title}
           </h3>
-          <div class="divide-y divide-[#18191a]">
+          <div className="divide-y divide-[#18191a]">
             {milestones.map((m) => {
               const isPassed = m.targetDate <= today;
               const dateStr = m.targetDate.toISOString().slice(0, 10);
               return (
-                <div key={m.id} class="py-3 flex items-center justify-between text-xs">
+                <div key={m.id} className="py-3 flex items-center justify-between text-xs">
                   <div>
-                    <div class="font-medium text-[#f7f8f8]">{m.name}</div>
-                    <div class="text-[#8a8f98] mt-0.5">{m.description}</div>
+                    <div className="font-medium text-[#f7f8f8]">{m.name}</div>
+                    <div className="text-[#8a8f98] mt-0.5">{m.description}</div>
                   </div>
-                  <div class="flex items-center gap-3">
-                    <span class="font-mono text-[#8a8f98]">{dateStr}</span>
+                  <div className="flex items-center gap-3">
+                    <span className="font-mono text-[#8a8f98]">{dateStr}</span>
                     <span
-                      class={`px-2 py-0.5 rounded-[4px] text-[10px] font-mono ${
+                      className={`px-2 py-0.5 rounded-[4px] text-[10px] font-mono ${
                         isPassed
                           ? 'bg-[#27a644]/10 text-[#27a644] border border-[#27a644]/30'
                           : 'bg-[#141516] text-[#8a8f98] border border-[#23252a]'
